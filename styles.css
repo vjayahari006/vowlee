@@ -19,3 +19,65 @@
 
 body.modal-open{overflow:hidden}
 :focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+
+
+/* VOWLEE four-step customer journey */
+.vowlee-wizard{position:relative}
+.wizard-progress{display:grid;grid-template-columns:repeat(4,1fr);position:relative;gap:8px;margin:26px 0 34px;padding-top:8px}
+.wizard-progress-line{position:absolute;top:20px;left:10%;right:10%;height:2px;background:rgba(199,163,107,.22);z-index:0}
+.wizard-progress-line span{display:block;width:0;height:100%;background:#c7a36b;transition:width .35s ease}
+.wizard-step{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative;z-index:1;color:#8f8178;cursor:pointer;padding:0}
+.wizard-step b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e8dfd3;border:1px solid #d5c6b3;color:#786b5c;font-size:10px;letter-spacing:.04em}
+.wizard-step small{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.wizard-step.active b,.wizard-step.completed b{background:#512735;border-color:#c7a36b;color:#fff8ed;box-shadow:0 0 0 4px rgba(199,163,107,.13)}
+.wizard-step.active small,.wizard-step.completed small{color:#512735}
+.wizard-panel{animation:wizardIn .35s ease both}
+.wizard-panel[hidden]{display:none!important}
+@keyframes wizardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.wizard-title{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,4vw,48px);line-height:1.02;color:#29211f;margin:8px 0}
+.wizard-copy{color:#786f68;margin:0 0 24px;max-width:560px;line-height:1.7}
+.wizard-field{display:block;margin:0 0 18px;font-size:13px;font-weight:600;color:#413633}
+.wizard-field select,.wizard-fields input,.wizard-fields select,.wizard-fields textarea{width:100%;margin-top:8px;border:1px solid #d9cec0;background:#fffdf8;color:#2a2421;border-radius:5px;padding:14px 15px;outline:none;transition:border-color .2s,box-shadow .2s}
+.wizard-field select:focus,.wizard-fields input:focus,.wizard-fields select:focus,.wizard-fields textarea:focus{border-color:#a88651;box-shadow:0 0 0 3px rgba(199,163,107,.16)}
+.wizard-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:20px 0}
+.wizard-fields label{font-size:13px;font-weight:600;color:#413633}
+.wizard-fields label span,.wizard-field span{color:#9d6b47}
+.wizard-fields .full-field{grid-column:1/-1}
+.wizard-selected-scene{display:grid;grid-template-columns:140px 1fr;min-height:126px;background:#211b1a;color:#f8f0e6;border:1px solid rgba(199,163,107,.45);border-radius:8px;overflow:hidden;margin:18px 0 24px}
+.wizard-selected-scene img{width:100%;height:100%;min-height:126px;object-fit:cover}
+.wizard-selected-scene div{padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.wizard-selected-scene .eyebrow{color:#d2b77f;margin:0;font-size:9px}
+.wizard-selected-scene strong{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500}
+.wizard-selected-scene small{color:#c8bdb2;line-height:1.5}
+.wizard-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid #e7ded3}
+.wizard-actions-end{justify-content:flex-end}
+.wizard-review-card{border:1px solid #e1d6c8;border-radius:8px;background:#fffdf8;padding:6px 20px;margin:22px 0}
+.wizard-review-card>div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #eee6dc;font-size:13px}
+.wizard-review-card>div:last-child{border-bottom:0}
+.wizard-review-card span{color:#82766d}
+.wizard-review-card strong{text-align:right;color:#352c28;font-weight:600}
+.category-dialog{position:relative;width:min(900px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;background:#f6f0e7;border:1px solid rgba(199,163,107,.55);border-radius:12px;display:grid;grid-template-columns:1.1fr .9fr;box-shadow:0 28px 90px rgba(0,0,0,.35);z-index:2}
+.category-dialog>img{width:100%;height:100%;min-height:410px;object-fit:cover}
+.category-dialog-copy{padding:clamp(28px,5vw,58px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.category-dialog-copy h2{font-family:"Cormorant Garamond",serif;font-size:clamp(38px,5vw,56px);line-height:.98;color:#2b2421;margin:8px 0 14px}
+.category-dialog-copy>p:not(.eyebrow){color:#756b63;line-height:1.8;margin:0 0 25px}
+.category-close{position:absolute;right:14px;top:14px;z-index:4;background:#f6f0e7!important;color:#2d2522!important;border-radius:50%;box-shadow:0 3px 14px rgba(0,0,0,.18)}
+.category-modal.open{display:flex;align-items:center;justify-content:center}
+@media(max-width:650px){
+ .wizard-progress{gap:2px;margin:22px 0 28px}
+ .wizard-step small{font-size:8px;letter-spacing:.04em}
+ .wizard-step b{width:26px;height:26px}
+ .wizard-progress-line{top:19px;left:9%;right:9%}
+ .wizard-fields{grid-template-columns:1fr;gap:14px}
+ .wizard-fields .full-field{grid-column:auto}
+ .wizard-selected-scene{grid-template-columns:108px 1fr}
+ .wizard-selected-scene strong{font-size:22px}
+ .wizard-actions{align-items:stretch}
+ .wizard-actions .button{flex:1;justify-content:center;padding-inline:12px;font-size:12px}
+ .wizard-review-card{padding:5px 12px}
+ .wizard-review-card>div{font-size:12px;gap:12px}
+ .category-dialog{grid-template-columns:1fr;width:min(480px,calc(100vw - 24px))}
+ .category-dialog>img{height:220px;min-height:220px}
+ .category-dialog-copy{padding:25px}
+ .category-dialog-copy h2{font-size:40px}
+}

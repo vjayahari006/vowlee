@@ -8,7 +8,7 @@
   const MAX_PHOTOS = 12;
   const MAX_FILE_SIZE = 8 * 1024 * 1024;
   const ALLOWED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
-  const state = { occasion: '', photos: [], enquiry: null, demoUrl: '' };
+  const state = { occasion: '', photos: [], enquiry: null, demoUrl: '', secureSubmission: null, submitting: false };
   const $ = (id) => document.getElementById(id);
   const photoUrls = new Map();
   let toastTimer;
@@ -37,28 +37,109 @@
   $('menuToggle').addEventListener('click', () => setMenu(!$('mainNav').classList.contains('open')));
   document.querySelectorAll('#mainNav a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
 
-  document.querySelectorAll('.occasion-card').forEach((card) => {
-    card.addEventListener('click', () => {
-      state.occasion = card.dataset.occasion;
-      document.querySelectorAll('.occasion-card').forEach((item) => {
-        const selected = item === card;
-        item.classList.toggle('selected', selected);
-        item.setAttribute('aria-pressed', String(selected));
-      });
-      $('occasionSelect').value = state.occasion;
-      $('occasionHint').textContent = `${state.occasion} selected — we've added it to your enquiry. Continue below to tell us more.`;
-      scrollToSection('enquire');
-    });
-  });
+  const occasionVisuals = {
+    Wedding: { image: 'occasion-wedding.webp', title: 'A beautiful beginning.', description: 'A graceful wedding story with ceremony details, couple moments and a timeless celebration feel.' },
+    Birthday: { image: 'occasion-birthday.webp', title: 'Make a wish. Make a memory.', description: 'A joyful birthday experience with cake-inspired details, photographs and a personal message.' },
+    Proposal: { image: 'occasion-proposal.webp', title: 'One question. A lifetime.', description: 'A romantic, cinematic reveal designed around the moment you ask the question.' },
+    Anniversary: { image: 'occasion-anniversary.webp', title: 'Every year, another chapter.', description: 'Celebrate the journey you have shared with a warm, intimate story.' },
+    Memories: { image: 'occasion-memories.webp', title: 'Keep the moments close.', description: 'A beautiful collection of photographs, memories and little stories.' },
+    'Other Celebration': { image: 'occasion-celebration.webp', title: 'Your moment, your way.', description: 'A custom celebration page shaped around your own idea and people.' }
+  };
 
-  $('occasionSelect').addEventListener('change', (event) => {
-    state.occasion = event.target.value;
-    document.querySelectorAll('.occasion-card').forEach((card) => {
-      const selected = card.dataset.occasion === state.occasion;
+  let currentWizardStep = 1;
+  function setWizardStep(step) {
+    currentWizardStep = Math.max(1, Math.min(4, Number(step)));
+    document.querySelectorAll('.wizard-panel').forEach(panel => {
+      const active = Number(panel.dataset.step) === currentWizardStep;
+      panel.hidden = !active;
+      panel.classList.toggle('active', active);
+    });
+    document.querySelectorAll('.wizard-step').forEach(item => {
+      const n = Number(item.dataset.goStep);
+      item.classList.toggle('active', n === currentWizardStep);
+      item.classList.toggle('completed', n < currentWizardStep);
+      item.setAttribute('aria-current', n === currentWizardStep ? 'step' : 'false');
+    });
+    $('wizardProgressFill').style.width = `${(currentWizardStep - 1) * 33.333}%`;
+    if (currentWizardStep === 4) updateWizardReview();
+    const panel = document.querySelector(`.wizard-panel[data-step="${currentWizardStep}"]`);
+    if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function updateOccasionVisual(occasion) {
+    const visual = occasionVisuals[occasion] || occasionVisuals.Wedding;
+    $('wizardSceneImage').src = visual.image;
+    $('wizardSceneImage').alt = `${occasion || 'Celebration'} visual preview`;
+    $('wizardSceneTitle').textContent = visual.title;
+    $('wizardSceneCopy').textContent = visual.description;
+  }
+
+  function selectOccasion(occasion, showPreview = true) {
+    if (!occasionVisuals[occasion]) return;
+    state.occasion = occasion;
+    $('occasionSelect').value = occasion;
+    document.querySelectorAll('.occasion-card').forEach(card => {
+      const selected = card.dataset.occasion === occasion;
       card.classList.toggle('selected', selected);
       card.setAttribute('aria-pressed', String(selected));
     });
+    $('occasionHint').textContent = `${occasion} selected. Continue to personalise your celebration.`;
+    updateOccasionVisual(occasion);
+    const visual = occasionVisuals[occasion];
+    $('categoryModalImage').src = visual.image;
+    $('categoryModalImage').alt = `${occasion} celebration`;
+    $('categoryModalTitle').textContent = visual.title;
+    $('categoryModalDescription').textContent = visual.description;
+    if (showPreview) openModal('categoryModal');
+  }
+
+  document.querySelectorAll('.occasion-card').forEach(card => {
+    card.addEventListener('click', () => selectOccasion(card.dataset.occasion, true));
   });
+
+  $('occasionSelect').addEventListener('change', event => {
+    if (event.target.value) {
+      state.occasion = event.target.value;
+      updateOccasionVisual(state.occasion);
+      document.querySelectorAll('.occasion-card').forEach(card => {
+        const selected = card.dataset.occasion === state.occasion;
+        card.classList.toggle('selected', selected);
+        card.setAttribute('aria-pressed', String(selected));
+      });
+    }
+  });
+
+  $('startCategoryWizard').addEventListener('click', () => {
+    closeModal('categoryModal');
+    setWizardStep(1);
+    scrollToSection('enquire');
+    window.setTimeout(() => $('customerName').focus({ preventScroll: true }), 450);
+  });
+
+  document.querySelectorAll('[data-next-step]').forEach(button => {
+    button.addEventListener('click', () => {
+      const panel = document.querySelector(`.wizard-panel[data-step="${currentWizardStep}"]`);
+      const requiredFields = [...panel.querySelectorAll('[required]')];
+      for (const field of requiredFields) {
+        if (!field.checkValidity()) {
+          field.reportValidity();
+          return;
+        }
+      }
+      if (currentWizardStep === 1 && !validatePhone($('whatsappNumber').value)) {
+        $('whatsappNumber').setCustomValidity('Enter a valid 10-digit mobile number, optionally with +91.');
+        $('whatsappNumber').reportValidity();
+        $('whatsappNumber').setCustomValidity('');
+        return;
+      }
+      setWizardStep(button.dataset.nextStep);
+    });
+  });
+  document.querySelectorAll('[data-prev-step]').forEach(button => button.addEventListener('click', () => setWizardStep(button.dataset.prevStep)));
+  document.querySelectorAll('[data-go-step]').forEach(button => button.addEventListener('click', () => {
+    const target = Number(button.dataset.goStep);
+    if (target < currentWizardStep) setWizardStep(target);
+  }));
 
   function openModal(id) {
     const modal = $(id);
@@ -150,6 +231,7 @@
       ? `${state.photos.length} photo(s) selected. Previewed locally on this device.`
       : 'No photos selected. Photos are previewed on this device only.';
     $('removeAllPhotos').disabled = state.photos.length === 0;
+    if (currentWizardStep === 4) updateWizardReview();
   }
 
   $('photoInput').addEventListener('change', (event) => {
@@ -194,15 +276,34 @@
 
   function collectEnquiry() {
     const form = $('enquiryForm');
-    if (!form.reportValidity()) return null;
-    const data = Object.fromEntries(new FormData(form).entries());
-    if (!validatePhone(data.whatsappNumber)) {
+    const requiredFields = [...form.querySelectorAll('[required]')];
+    for (const field of requiredFields) {
+      if (!field.checkValidity()) {
+        const panel = field.closest('.wizard-panel');
+        if (panel) setWizardStep(panel.dataset.step);
+        window.setTimeout(() => field.reportValidity(), 100);
+        return null;
+      }
+    }
+    if (!validatePhone($('whatsappNumber').value)) {
+      setWizardStep(1);
       $('whatsappNumber').setCustomValidity('Enter a valid 10-digit mobile number, optionally with +91.');
       $('whatsappNumber').reportValidity();
       $('whatsappNumber').setCustomValidity('');
       return null;
     }
-    return data;
+    return Object.fromEntries(new FormData(form).entries());
+  }
+
+  function updateWizardReview() {
+    const data = Object.fromEntries(new FormData($('enquiryForm')).entries());
+    $('wizardReviewOccasion').textContent = data.occasion || 'Not selected';
+    $('wizardReviewCustomer').textContent = data.customerName || '—';
+    $('wizardReviewPhone').textContent = data.whatsappNumber || '—';
+    $('wizardReviewDate').textContent = data.eventDate || '—';
+    $('wizardReviewNames').textContent = data.displayNames || '—';
+    $('wizardReviewStyle').textContent = [data.language, data.designPreference].filter(Boolean).join(' · ') || '—';
+    $('wizardReviewPhotos').textContent = `${state.photos.length} photo(s)`;
   }
 
   function enquiryMessage(recipientLabel) {
@@ -254,8 +355,15 @@
       summary.append(row);
     });
     $('reviewPhotoNote').textContent = state.photos.length
-      ? `${state.photos.length} photo(s) are ready to share from this device. They have not been uploaded to VOWLEE online.`
-      : 'No photos selected. You can still send the enquiry details.';
+      ? `${state.photos.length} photo(s) selected. Secure submission uploads them to VOWLEE's private storage when configured.`
+      : 'No photos selected. You can still submit the enquiry details.';
+    const config = window.VOWLEE_CONFIG || {};
+    const ready = Boolean(config.supabaseUrl && config.supabaseAnonKey && window.supabase);
+    $('submitSecureEnquiryButton').disabled = !ready || state.submitting || Boolean(state.secureSubmission);
+    $('submitSecureEnquiryButton').title = ready ? '' : 'Production backend is not configured yet. Follow README setup steps.';
+    $('secureSubmitStatus').textContent = ready
+      ? 'Secure upload is ready. One confirmation uploads the enquiry and photos, then requests WhatsApp notifications to both VOWLEE numbers.'
+      : 'Backend setup required: configure Supabase URL and anon key in backend-config.js, then deploy the Edge Function and set server secrets.';
     openModal('reviewModal');
   }
 
@@ -264,6 +372,7 @@
     const data = collectEnquiry();
     if (!data) return;
     state.enquiry = data;
+    state.secureSubmission = null;
     showReview();
   });
 
@@ -276,7 +385,88 @@
     }
   }
 
-  $('sendPrimaryWhatsApp').addEventListener('click', () => openWhatsApp(CONTACTS.primary));
+  
+
+  async function submitSecureEnquiry() {
+    const config = window.VOWLEE_CONFIG || {};
+    if (!config.supabaseUrl || !config.supabaseAnonKey || !window.supabase) {
+      toast('Production backend is not configured. Follow the README setup steps.');
+      return;
+    }
+    if (!state.enquiry || state.submitting || state.secureSubmission) return;
+    state.submitting = true;
+    const button = $('submitSecureEnquiryButton');
+    const status = $('secureSubmitStatus');
+    button.disabled = true;
+    button.textContent = 'Preparing secure upload…';
+    status.textContent = 'Creating a private upload session…';
+    const supabaseClient = window.supabase.createClient(config.supabaseUrl, config.supabaseAnonKey);
+    const endpoint = `${config.supabaseUrl.replace(/\/$/, '')}/functions/v1`;
+    try {
+      const photoManifest = state.photos.map((file) => ({ name: file.name, type: file.type, size: file.size }));
+      const createResponse = await fetch(`${endpoint}/create-enquiry-upload`, {
+        method: 'POST',
+        headers: {
+          apikey: config.supabaseAnonKey,
+          Authorization: `Bearer ${config.supabaseAnonKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ ...state.enquiry, photos: photoManifest })
+      });
+      const created = await createResponse.json().catch(() => ({}));
+      if (!createResponse.ok) throw new Error(created.error || `Could not prepare upload (${createResponse.status}).`);
+
+      for (let i = 0; i < state.photos.length; i++) {
+        const file = state.photos[i];
+        const target = created.uploads[i];
+        if (!target) throw new Error(`Missing secure upload target for ${file.name}.`);
+        status.textContent = `Uploading photo ${i + 1} of ${state.photos.length}…`;
+        const { error } = await supabaseClient.storage
+          .from('vowlee-customer-photos')
+          .uploadToSignedUrl(target.path, target.token, file, {
+            contentType: file.type,
+            cacheControl: '3600',
+            upsert: false
+          });
+        if (error) throw new Error(`Could not upload ${file.name}: ${error.message}`);
+      }
+
+      status.textContent = 'Photos uploaded. Finalising the order and WhatsApp notifications…';
+      const finalResponse = await fetch(`${endpoint}/finalize-enquiry`, {
+        method: 'POST',
+        headers: {
+          apikey: config.supabaseAnonKey,
+          Authorization: `Bearer ${config.supabaseAnonKey}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ orderId: created.orderId, uploadToken: created.uploadToken })
+      });
+      const result = await finalResponse.json().catch(() => ({}));
+      if (!finalResponse.ok) throw new Error(result.error || `Could not finalise order (${finalResponse.status}).`);
+
+      state.secureSubmission = result;
+      const wa = result.whatsapp || {};
+      const delivery = wa.status === 'sent'
+        ? 'WhatsApp order notifications and configured photo-template sends were accepted for both VOWLEE contacts.'
+        : wa.status === 'partial'
+          ? 'Order and photos saved. WhatsApp delivery was partly accepted; check the admin dashboard and Meta logs.'
+          : 'Order and photos saved privately. WhatsApp templates are not fully configured yet.';
+      status.textContent = `Order ${result.orderId || created.orderId}: ${delivery}`;
+      button.textContent = 'Submitted securely ✓';
+      toast('Your enquiry and photos were saved securely.');
+    } catch (error) {
+      status.textContent = `Secure submission issue: ${error.message}. If some photos already uploaded, contact VOWLEE with the order reference shown if available.`;
+      button.disabled = false;
+      button.textContent = 'Try secure submission again ↗';
+      toast(error.message || 'Secure submission failed.');
+    } finally {
+      state.submitting = false;
+    }
+  }
+
+  $('submitSecureEnquiryButton').addEventListener('click', submitSecureEnquiry);
+
+$('sendPrimaryWhatsApp').addEventListener('click', () => openWhatsApp(CONTACTS.primary));
   $('sendAlternateWhatsApp').addEventListener('click', () => openWhatsApp(CONTACTS.alternate));
 
   $('sharePhotosButton').addEventListener('click', async () => {
@@ -323,4 +513,6 @@
   const today = new Date();
   $('eventDate').min = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
   renderPhotos();
+  if (state.occasion) updateOccasionVisual(state.occasion);
+  setWizardStep(1);
 })();

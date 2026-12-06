@@ -73,7 +73,7 @@
           <button class="occasion-card" type="button" data-occasion="Memories" aria-pressed="false"><span class="occasion-number">05</span><span class="occasion-icon">▧</span><strong>Memories &amp; Love Stories</strong><small>Little moments, beautifully remembered.</small><span class="card-arrow">↗</span></button>
           <button class="occasion-card" type="button" data-occasion="Other Celebration" aria-pressed="false"><span class="occasion-number">06</span><span class="occasion-icon">✦</span><strong>Other Celebrations</strong><small>Your special day, your own story.</small><span class="card-arrow">↗</span></button>
         </div>
-        <p class="occasion-hint" id="occasionHint" aria-live="polite">Select an occasion to begin. Your choice will be added to the enquiry form.</p>
+        <p class="occasion-hint" id="occasionHint" aria-live="polite">Choose an occasion to see a visual preview, then begin your four-step enquiry.</p>
       </div>
     </section>
 
@@ -130,27 +130,81 @@
           <div class="contact-note"><span class="contact-note-icon">✦</span><div><strong>Prefer WhatsApp?</strong><p>You can review your details and open a chat with either VOWLEE contact before sending.</p></div></div>
           <div class="contact-numbers"><a href="https://wa.me/917092210880" target="_blank" rel="noopener">+91 70922 10880 ↗</a><a href="https://wa.me/918610704653" target="_blank" rel="noopener">+91 86107 04653 ↗</a></div>
         </div>
-        <form class="enquiry-form" id="enquiryForm" novalidate>
-          <div class="form-topline"><span>YOUR ENQUIRY</span><span><i></i> PRIVATE DETAILS</span></div>
-          <div class="form-grid">
-            <label>Customer Name <span>*</span><input name="customerName" id="customerName" type="text" autocomplete="name" placeholder="Your full name" required maxlength="80"></label>
-            <label>WhatsApp Number <span>*</span><input name="whatsappNumber" id="whatsappNumber" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required maxlength="16"></label>
-            <label>Occasion <span>*</span><select name="occasion" id="occasionSelect" required><option value="">Select an occasion</option><option>Wedding</option><option>Birthday</option><option>Proposal</option><option>Anniversary</option><option>Memories</option><option>Other Celebration</option></select></label>
-            <label>Event Date <span>*</span><input name="eventDate" id="eventDate" type="date" required></label>
-            <label class="full-field">Names to Display <span>*</span><input name="displayNames" id="displayNames" type="text" placeholder="e.g. Arun & Nila" required maxlength="120"></label>
-            <label>Preferred Language <span>*</span><select name="language" id="language" required><option value="">Choose language</option><option>English</option><option>Tamil</option><option>Tamil + English</option></select></label>
-            <label>Design Preference <span>*</span><select name="designPreference" id="designPreference" required><option value="">Choose a style</option><option>Traditional and Grand</option><option>Elegant and Minimal</option><option>Romantic and Cinematic</option><option>Modern Photo Gallery</option></select></label>
-            <label class="full-field">Additional Message <small>Optional</small><textarea name="message" id="message" rows="4" maxlength="1000" placeholder="Tell us about your idea, colours, music or any special details..."></textarea></label>
+        <form class="enquiry-form vowlee-wizard" id="enquiryForm" novalidate>
+          <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px">
+          <div class="form-topline"><span>YOUR VOWLEE JOURNEY</span><span><i></i> PRIVATE ENQUIRY</span></div>
+          <div class="wizard-progress" aria-label="Enquiry steps">
+            <div class="wizard-progress-line"><span id="wizardProgressFill"></span></div>
+            <button type="button" class="wizard-step active" data-go-step="1"><b>01</b><small>Occasion</small></button>
+            <button type="button" class="wizard-step" data-go-step="2"><b>02</b><small>Details</small></button>
+            <button type="button" class="wizard-step" data-go-step="3"><b>03</b><small>Photos</small></button>
+            <button type="button" class="wizard-step" data-go-step="4"><b>04</b><small>Review</small></button>
           </div>
-          <div class="photo-upload-block">
-            <div class="upload-heading"><div><p class="eyebrow">YOUR FAVOURITE MOMENTS</p><h3>Add Your Photos</h3><p>JPG, JPEG, PNG or WEBP · Up to 8 MB each · Maximum 12 photos</p></div><span class="photo-count" id="photoCount">0 / 12</span></div>
-            <label class="upload-drop" for="photoInput" id="uploadDrop"><span class="upload-icon">＋</span><strong>Choose photos from your device</strong><small>Tap to browse or use your phone's photo library</small><input id="photoInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple></label>
-            <div class="photo-toolbar"><span id="photoStatus" aria-live="polite">No photos selected. Photos are previewed on this device only.</span><button type="button" class="quiet-button" id="removeAllPhotos" disabled>Remove all</button></div>
-            <div class="photo-preview-grid" id="photoPreviewGrid"></div>
-            <p class="privacy-note">Your selected photos are not uploaded to VOWLEE's server in this static website. You can share them using your device's share menu or attach them manually in WhatsApp.</p>
-          </div>
-          <div class="form-submit-row"><p>Fields marked <span>*</span> are required.</p><button class="button button-gold" type="submit">Review Your Enquiry <span>↗</span></button></div>
-          <p class="form-error" id="formError" role="alert"></p>
+
+          <section class="wizard-panel active" data-step="1">
+            <p class="eyebrow">STEP 01 · THE OCCASION</p>
+            <h3 class="wizard-title">What are we celebrating?</h3>
+            <p class="wizard-copy">Choose the moment. We’ll shape the experience around it.</p>
+            <label class="wizard-field">Your occasion <span>*</span>
+              <select name="occasion" id="occasionSelect" required>
+                <option value="">Select an occasion</option><option>Wedding</option><option>Birthday</option><option>Proposal</option><option>Anniversary</option><option>Memories</option><option>Other Celebration</option>
+              </select>
+            </label>
+            <div class="wizard-selected-scene" id="wizardScene">
+              <img id="wizardSceneImage" src="occasion-wedding.webp" alt="Celebration preview">
+              <div><span class="eyebrow">YOUR MOMENT, YOUR WAY</span><strong id="wizardSceneTitle">A story worth celebrating</strong><small id="wizardSceneCopy">Choose an occasion to see your personalised visual direction.</small></div>
+            </div>
+            <div class="wizard-fields">
+              <label>Customer name <span>*</span><input name="customerName" id="customerName" type="text" autocomplete="name" placeholder="Your full name" required maxlength="80"></label>
+              <label>WhatsApp number <span>*</span><input name="whatsappNumber" id="whatsappNumber" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required maxlength="16"></label>
+            </div>
+            <div class="wizard-actions wizard-actions-end"><button type="button" class="button button-gold" data-next-step="2">Continue to details <span>→</span></button></div>
+          </section>
+
+          <section class="wizard-panel" data-step="2" hidden>
+            <p class="eyebrow">STEP 02 · THE DETAILS</p>
+            <h3 class="wizard-title">Tell us the little details.</h3>
+            <p class="wizard-copy">These details help us make the website feel personal.</p>
+            <div class="wizard-fields">
+              <label>Event date <span>*</span><input name="eventDate" id="eventDate" type="date" required></label>
+              <label>Names to display <span>*</span><input name="displayNames" id="displayNames" type="text" placeholder="e.g. Arun & Nila" required maxlength="120"></label>
+              <label>Preferred language <span>*</span><select name="language" id="language" required><option value="">Choose language</option><option>English</option><option>Tamil</option><option>Tamil + English</option></select></label>
+              <label>Design preference <span>*</span><select name="designPreference" id="designPreference" required><option value="">Choose a style</option><option>Traditional and Grand</option><option>Elegant and Minimal</option><option>Romantic and Cinematic</option><option>Modern Photo Gallery</option></select></label>
+              <label class="full-field">Additional message <small>Optional</small><textarea name="message" id="message" rows="4" maxlength="1000" placeholder="Tell us about colours, music, special details or your idea..."></textarea></label>
+            </div>
+            <div class="wizard-actions"><button type="button" class="button button-outline-dark" data-prev-step="1">← Back</button><button type="button" class="button button-gold" data-next-step="3">Continue to photos <span>→</span></button></div>
+          </section>
+
+          <section class="wizard-panel" data-step="3" hidden>
+            <p class="eyebrow">STEP 03 · YOUR PHOTOGRAPHS</p>
+            <h3 class="wizard-title">Bring your memories along.</h3>
+            <p class="wizard-copy">Add the photographs you would love to feature on your celebration website.</p>
+            <div class="photo-upload-block">
+              <div class="upload-heading"><div><p class="eyebrow">YOUR FAVOURITE MOMENTS</p><h3>Add your photos</h3><p>JPG, JPEG, PNG or WEBP · Up to 8 MB each · Maximum 12 photos</p></div><span class="photo-count" id="photoCount">0 / 12</span></div>
+              <label class="upload-drop" for="photoInput" id="uploadDrop"><span class="upload-icon">＋</span><strong>Choose photos from your device</strong><small>Tap to browse or use your phone's photo library</small><input id="photoInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple></label>
+              <div class="photo-toolbar"><span id="photoStatus" aria-live="polite">No photos selected. Photos are previewed on this device only.</span><button type="button" class="quiet-button" id="removeAllPhotos" disabled>Remove all</button></div>
+              <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+              <p class="privacy-note">Your selected photos will be uploaded to VOWLEE's private cloud storage when the production backend is configured. Otherwise, use the manual WhatsApp sharing option.</p>
+            </div>
+            <div class="wizard-actions"><button type="button" class="button button-outline-dark" data-prev-step="2">← Back</button><button type="button" class="button button-gold" data-next-step="4">Review my details <span>→</span></button></div>
+          </section>
+
+          <section class="wizard-panel" data-step="4" hidden>
+            <p class="eyebrow">STEP 04 · FINAL REVIEW</p>
+            <h3 class="wizard-title">Your story starts here.</h3>
+            <p class="wizard-copy">Check your details below, then open the final confirmation to submit your enquiry.</p>
+            <div class="wizard-review-card" id="wizardReviewCard">
+              <div><span>Occasion</span><strong id="wizardReviewOccasion">Not selected</strong></div>
+              <div><span>Customer</span><strong id="wizardReviewCustomer">—</strong></div>
+              <div><span>WhatsApp</span><strong id="wizardReviewPhone">—</strong></div>
+              <div><span>Event date</span><strong id="wizardReviewDate">—</strong></div>
+              <div><span>Names</span><strong id="wizardReviewNames">—</strong></div>
+              <div><span>Language & style</span><strong id="wizardReviewStyle">—</strong></div>
+              <div><span>Photos selected</span><strong id="wizardReviewPhotos">0</strong></div>
+            </div>
+            <div class="wizard-actions"><button type="button" class="button button-outline-dark" data-prev-step="3">← Back to photos</button><button type="submit" class="button button-gold">Confirm & continue <span>↗</span></button></div>
+            <p class="form-error" id="formError" role="alert"></p>
+          </section>
         </form>
       </div>
     </section>
@@ -184,6 +238,15 @@
     <div class="container footer-bottom"><span>© <span id="currentYear"></span> VOWLEE. All rights reserved.</span><span>Made for the moments that matter.</span><a href="#home">Back to top ↑</a></div>
   </footer>
 
+  <div class="modal category-modal" id="categoryModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+    <div class="modal-backdrop" data-close="categoryModal"></div>
+    <div class="category-dialog">
+      <button class="icon-button category-close" type="button" data-close="categoryModal" aria-label="Close occasion preview">×</button>
+      <img id="categoryModalImage" src="occasion-wedding.webp" alt="Selected celebration">
+      <div class="category-dialog-copy"><p class="eyebrow">A LITTLE PREVIEW OF YOUR MOMENT</p><h2 id="categoryModalTitle">A beautiful beginning.</h2><p id="categoryModalDescription">A personal celebration website, thoughtfully designed around your occasion.</p><button class="button button-gold" type="button" id="startCategoryWizard">Start this celebration <span>→</span></button></div>
+    </div>
+  </div>
+
   <div class="modal" id="demoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
     <div class="modal-backdrop" data-close="demoModal"></div>
     <div class="demo-dialog"><div class="demo-dialog-head"><div><p class="eyebrow">VOWLEE SAMPLE EXPERIENCE</p><h2 id="demoModalTitle">Sample Website</h2></div><button class="icon-button" type="button" data-close="demoModal" aria-label="Close preview">×</button></div><div class="demo-toolbar"><span id="demoFileLabel">web1.html</span><a id="demoNewTab" href="web1.html" target="_blank" rel="noopener">Open in new tab ↗</a></div><iframe id="demoFrame" title="VOWLEE sample website preview" src="about:blank" loading="lazy"></iframe><div class="demo-dialog-foot"><p>Sample only. Your names, photographs, dates and content will be personalised.</p><button class="button button-gold" type="button" data-close="demoModal">Back to VOWLEE <span>←</span></button></div></div>
@@ -191,10 +254,10 @@
 
   <div class="modal" id="reviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
     <div class="modal-backdrop" data-close="reviewModal"></div>
-    <div class="review-dialog"><div class="review-head"><p class="eyebrow">PLEASE CHECK BEFORE SENDING</p><button class="icon-button" type="button" data-close="reviewModal" aria-label="Close order review">×</button><h2 id="reviewTitle">Your enquiry <em>summary.</em></h2><p>Review your details. Nothing is sent until you choose a WhatsApp option and press Send in WhatsApp.</p></div><div class="review-summary" id="reviewSummary"></div><div class="review-photo-note" id="reviewPhotoNote"></div><div class="review-actions"><button class="button button-gold" type="button" id="sendPrimaryWhatsApp">WhatsApp · 70922 10880 ↗</button><button class="button button-outline-dark" type="button" id="sendAlternateWhatsApp">WhatsApp · 86107 04653 ↗</button><button class="button button-share" type="button" id="sharePhotosButton">Share photos + enquiry ↗</button><button class="quiet-button" type="button" data-close="reviewModal">Edit details</button></div><p class="review-honesty">WhatsApp does not allow a website to silently send messages or attach files through a normal chat link. Use the share option where supported, then select WhatsApp and the recipient yourself.</p></div>
+    <div class="review-dialog"><div class="review-head"><p class="eyebrow">PLEASE CHECK BEFORE SENDING</p><button class="icon-button" type="button" data-close="reviewModal" aria-label="Close order review">×</button><h2 id="reviewTitle">Your enquiry <em>summary.</em></h2><p>Review your details. Nothing is sent until you choose a WhatsApp option and press Send in WhatsApp.</p></div><div class="review-summary" id="reviewSummary"></div><div class="review-photo-note" id="reviewPhotoNote"></div><div class="review-actions"><button class="button button-gold" type="button" id="sendPrimaryWhatsApp">WhatsApp · 70922 10880 ↗</button><button class="button button-outline-dark" type="button" id="sendAlternateWhatsApp">WhatsApp · 86107 04653 ↗</button><button class="button button-gold" type="button" id="submitSecureEnquiryButton">Submit securely with photos ↗</button><button class="button button-share" type="button" id="sharePhotosButton">Share manually ↗</button><button class="quiet-button" type="button" data-close="reviewModal">Edit details</button></div><p id="secureSubmitStatus" class="review-honesty" aria-live="polite">Secure submission uploads your photos to private VOWLEE storage and can notify both VOWLEE WhatsApp contacts when the production backend is configured. You will see the delivery result before leaving this page.</p></div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="backend-config.js"></script>\n  <script src="app.js" defer></script>
 </body>
 </html>

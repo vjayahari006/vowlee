@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VOWLEE Admin | Orders</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body{background:#171312;color:#f6f0e7}.admin-wrap{max-width:1120px;margin:0 auto;padding:40px 20px}
+    .admin-panel{background:#211b1a;border:1px solid #59404a;border-radius:14px;padding:24px;margin:20px 0}
+    .admin-panel input,.admin-panel select{background:#171312;color:#fff;border:1px solid #6b555b;padding:12px;border-radius:6px;width:100%;margin:7px 0 14px}
+    .admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+    .order-card{background:#211b1a;border:1px solid #59404a;padding:18px;border-radius:10px}
+    .order-card h3{color:#e4c994}.muted{color:#c6b9ae;font-size:13px}.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px;margin-top:12px}
+    .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px}.hidden{display:none!important}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{padding:9px 12px;border:1px solid #c7a36b;background:transparent;color:#e4c994;border-radius:5px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="admin-wrap">
+    <a href="index.html" style="color:#e4c994">← Back to VOWLEE website</a>
+    <p class="eyebrow">PRIVATE BUSINESS WORKSPACE</p><h1>VOWLEE <em>Admin</em></h1>
+    <section class="admin-panel" id="loginPanel">
+      <h2>Administrator sign in</h2>
+      <form id="loginForm"><label>Email<input id="adminEmail" type="email" required autocomplete="username"></label>
+      <label>Password<input id="adminPassword" type="password" required autocomplete="current-password"></label>
+      <button class="button button-gold" type="submit">Sign in</button></form>
+      <p id="loginError" class="muted" role="alert"></p>
+    </section>
+    <section id="dashboardPanel" class="hidden">
+      <div class="admin-actions"><button id="refreshOrders">Refresh orders</button><button id="signOut">Sign out</button></div>
+      <p id="dashboardStatus" class="muted" aria-live="polite"></p>
+      <div id="ordersList" class="admin-grid"></div>
+    </section>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="backend-config.js"></script>
+  <script src="admin.js" defer></script>
+</body></html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a18">
+  <meta name="description" content="Create a personal Vowlee celebration page for birthdays, weddings, proposals and memories.">
+  <title>Vowlee — The Art of Special Moments</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Vowlee home" id="brandHome">
+      <img src="assets/logo.png" alt="Vowlee logo">
+      <span>VOWLEE<small>THE ART OF SPECIAL MOMENTS</small></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home" data-go="0">Home</a>
+      <a href="#categories" data-go="1">Occasions</a>
+      <a href="#contact" data-go="4">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="screen active" id="screen-0">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">MAKE YOUR MOMENT LAST FOREVER</p>
+          <h1>Welcome to <em>Vowlee</em></h1>
+          <p class="hero-lead">A little place on the internet for your biggest feelings, happiest days and most treasured memories.</p>
+          <p class="hero-sub">Create a personal celebration page with your photos, your story and your style.</p>
+          <button class="primary-btn" data-next="1">Create your memory <span>→</span></button>
+          <div class="trust-line"><span>✦</span> Made for moments that matter</div>
+        </div>
+        <div class="hero-art">
+          <div class="art-ring"></div>
+          <div class="art-card">
+            <span class="art-kicker">A STORY WORTH KEEPING</span>
+            <div class="art-heart">♡</div>
+            <div class="art-script">Your moments.<br><i>Your story.</i></div>
+            <div class="art-line"></div>
+            <span class="art-foot">WEDDINGS · BIRTHDAYS · LOVE · MEMORIES</span>
+          </div>
+          <span class="spark spark-one">✧</span><span class="spark spark-two">✦</span>
+        </div>
+      </div>
+      <div class="intro-strip">
+        <div><b>01</b><span>Choose an occasion</span></div>
+        <div><b>02</b><span>Pick a design</span></div>
+        <div><b>03</b><span>Add your photos</span></div>
+        <div><b>04</b><span>Share your story</span></div>
+      </div>
+    </section>
+
+    <section class="screen" id="screen-1">
+      <div class="section-heading">
+        <p class="eyebrow">STEP 01 · YOUR OCCASION</p>
+        <h2>What are we celebrating?</h2>
+        <p>Choose the moment you want to turn into a beautiful memory.</p>
+      </div>
+      <div class="category-grid">
+        <button class="category-card" data-category="Birthday"><span class="category-icon">🎂</span><b>Birthday</b><small>A day made all about them</small></button>
+        <button class="category-card" data-category="Wedding"><span class="category-icon">♢</span><b>Wedding</b><small>Celebrate your forever</small></button>
+        <button class="category-card" data-category="Proposal"><span class="category-icon">♡</span><b>Proposal</b><small>One question, one beautiful yes</small></button>
+        <button class="category-card" data-category="Memories"><span class="category-icon">▧</span><b>Memories</b><small>Your favourite moments together</small></button>
+        <button class="category-card" data-category="Anniversary"><span class="category-icon">✧</span><b>Anniversary</b><small>Another chapter of your story</small></button>
+        <button class="category-card" data-category="Other celebration"><span class="category-icon">✦</span><b>Other celebration</b><small>Any special day, your way</small></button>
+      </div>
+      <div class="step-actions"><button class="text-btn" data-back="0">← Back</button><button class="primary-btn" id="toModels" disabled>Choose a design →</button></div>
+    </section>
+
+    <section class="screen" id="screen-2">
+      <div class="section-heading">
+        <p class="eyebrow">STEP 02 · THE LOOK</p>
+        <h2>Choose your story style</h2>
+        <p>Six carefully designed layouts. Select the one that feels right.</p>
+        <span class="selected-note" id="categoryNote"></span>
+      </div>
+      <div class="model-grid">
+        <button class="model-card selected" data-model="Eternal" data-number="01"><div class="model-preview preview-eternal"><span>OUR STORY</span><i>♡</i><b>Forever & Always</b></div><b>01 · Eternal</b><small>Romantic and timeless</small></button>
+        <button class="model-card" data-model="Gallery" data-number="02"><div class="model-preview preview-gallery"><span class="mini-photo"></span><span class="mini-photo"></span><span class="mini-photo"></span><span class="mini-photo"></span></div><b>02 · Gallery</b><small>Photo-first memories</small></button>
+        <button class="model-card" data-model="Editorial" data-number="03"><div class="model-preview preview-editorial"><small>THE DAY WE</small><strong>Remember</strong><i>✧</i></div><b>03 · Editorial</b><small>Clean and modern</small></button>
+        <button class="model-card" data-model="Classic" data-number="04"><div class="model-preview preview-classic"><i>❀</i><strong>With Love</strong><small>A special day</small></div><b>04 · Classic</b><small>Soft and graceful</small></button>
+        <button class="model-card" data-model="Moments" data-number="05"><div class="model-preview preview-moments"><div>01</div><div>02</div><div>03</div><b>Little Moments</b></div><b>05 · Moments</b><small>Story in chapters</small></button>
+        <button class="model-card" data-model="Minimal" data-number="06"><div class="model-preview preview-minimal"><i>V.</i><strong>Just Us</strong><small>LESS, BUT MEANINGFUL</small></div><b>06 · Minimal</b><small>Simple and elegant</small></button>
+      </div>
+      <div class="step-actions"><button class="text-btn" data-back="1">← Back</button><button class="primary-btn" data-next="3">Continue →</button></div>
+    </section>
+
+    <section class="screen" id="screen-3">
+      <div class="section-heading">
+        <p class="eyebrow">STEP 03 · YOUR PHOTOS</p>
+        <h2>How many photos would you like?</h2>
+        <p>Choose a photo set, or select a custom number from 1 to 6.</p>
+      </div>
+      <div class="photo-options">
+        <button class="photo-option selected" data-count="5"><strong>05</strong><span>Photos</span><small>Our favourite moments</small></button>
+        <button class="photo-option" data-count="3"><strong>03</strong><span>Photos</span><small>A little collection</small></button>
+        <label class="photo-option custom-option"><strong>＋</strong><span>Custom</span><small>Choose 1–6 photos</small><select id="customCount" aria-label="Custom photo count"><option value="">Select count</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+      </div>
+      <div class="upload-panel">
+        <div class="upload-copy"><span class="upload-icon">↑</span><div><b>Upload your photos</b><small>JPG, PNG or WEBP · Up to 8 MB each</small></div></div>
+        <label class="upload-btn" for="photoInput">Choose photos</label>
+        <input id="photoInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+        <p class="upload-status" id="uploadStatus">No photos selected yet.</p>
+        <div class="photo-preview-grid" id="photoPreviews"></div>
+      </div>
+      <div class="step-actions"><button class="text-btn" data-back="2">← Back</button><button class="primary-btn" data-next="4">Continue →</button></div>
+    </section>
+
+    <section class="screen" id="screen-4">
+      <div class="section-heading">
+        <p class="eyebrow">STEP 04 · LET'S CONNECT</p>
+        <h2>Where can we reach you?</h2>
+        <p>Share your contact details so the Vowlee team can discuss your page.</p>
+      </div>
+      <div class="contact-layout">
+        <form class="contact-form" id="contactForm">
+          <label>Your name<input name="name" type="text" placeholder="Enter your name" required maxlength="70"></label>
+          <label>Email address<input name="email" type="email" placeholder="you@example.com" required></label>
+          <label>Phone number<input name="phone" type="tel" placeholder="+91 98765 43210" required maxlength="18"></label>
+          <label>Instagram username <span class="optional">Optional</span><input name="instagram" type="text" placeholder="@yourusername"></label>
+          <label>Anything you'd like us to know? <span class="optional">Optional</span><textarea name="message" rows="3" placeholder="Names, date, preferred colours or a short note..."></textarea></label>
+          <button class="primary-btn" type="submit">Review my request →</button>
+          <p class="form-note">Your details are used only to respond to this enquiry.</p>
+        </form>
+        <aside class="summary-card">
+          <p class="eyebrow">YOUR SELECTION</p>
+          <h3>Made for your moment.</h3>
+          <div class="summary-row"><span>Occasion</span><b id="sumCategory">Not selected</b></div>
+          <div class="summary-row"><span>Design</span><b id="sumModel">Eternal</b></div>
+          <div class="summary-row"><span>Photo count</span><b id="sumCount">5 photos</b></div>
+          <div class="summary-row"><span>Uploaded</span><b id="sumUploads">0 photos</b></div>
+          <div class="summary-quote">“The best moments deserve a place to live forever.”</div>
+        </aside>
+      </div>
+      <div class="step-actions"><button class="text-btn" data-back="3">← Back</button></div>
+    </section>
+
+    <section class="screen" id="screen-5">
+      <div class="success-card">
+        <div class="success-mark">✓</div>
+        <p class="eyebrow">YOUR REQUEST IS READY</p>
+        <h2>Thank you for choosing Vowlee.</h2>
+        <p>Your selection has been prepared. Use the button below to send the request through WhatsApp.</p>
+        <div class="success-summary" id="finalSummary"></div>
+        <div class="whatsapp-actions">
+          <button class="primary-btn" id="whatsappBtn">Send to Number 1 · 7092210880 ↗</button>
+          <button class="primary-btn secondary-send" id="whatsappBtn2">Send to Number 2 · 861070406530 ↗</button>
+        </div>
+        <p class="form-note">To notify both contacts, open and send the request from each button.</p>
+        <button class="text-btn" id="startAgain">Create another memory</button>
+        <small class="form-note">WhatsApp opens with your request pre-filled. You can review it before sending.</small>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="categoryModal" aria-hidden="true">
+    <section class="choice-modal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+      <button class="modal-close" id="closeCategoryModal" aria-label="Close">×</button>
+      <span class="modal-kicker">A LITTLE PREVIEW BEFORE YOU BEGIN</span>
+      <h2 id="categoryModalTitle">Would you like to see a demo?</h2>
+      <p id="categoryModalText">Preview how your selected occasion could look as a Vowlee celebration page.</p>
+      <div class="modal-actions">
+        <button class="primary-btn" id="previewDemoBtn">Yes, show me a demo</button>
+        <button class="text-btn" id="skipDemoBtn">No, continue without preview</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="demo-backdrop" id="demoModal" aria-hidden="true">
+    <section class="demo-window" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+      <div class="demo-topline">
+        <span class="demo-brand">VOWLEE <small>THE ART OF SPECIAL MOMENTS</small></span>
+        <button class="modal-close demo-close" id="closeDemoBtn" aria-label="Close demo">×</button>
+      </div>
+      <div class="demo-content" id="demoContent">
+        <p class="eyebrow">A SAMPLE CELEBRATION PAGE</p>
+        <h2 id="demoTitle">A beautiful moment</h2>
+        <p class="demo-subtitle" id="demoSubtitle">A little story, made to last forever.</p>
+        <div class="demo-photo-row"><div class="demo-photo demo-photo-one"></div><div class="demo-photo demo-photo-two"></div><div class="demo-photo demo-photo-three"></div></div>
+        <p class="demo-story" id="demoStory">Every special moment deserves its own little place. Add your photos, words and memories to make this page yours.</p>
+        <div class="demo-date">MADE WITH LOVE · VOWLEE</div>
+      </div>
+      <div class="demo-footer">
+        <span>Sample preview · Your page will be personalised</span>
+        <button class="primary-btn" id="confirmDemoBtn">Continue with this occasion →</button>
+      </div>
+    </section>
+  </div>
+
+
+  <footer><span>© <span id="year"></span> VOWLEE</span><span>THE ART OF SPECIAL MOMENTS</span><a href="mailto:hello@vowlee.com">Get in touch</a></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,34 +1,31 @@
-# VOWLEE Website
+# VOWLEE — The Art of Special Moments
 
-A responsive, multi-step celebration-page enquiry website based on the supplied hand-drawn page sketches.
+A premium, responsive static business website for Vowlee, prepared for GitHub Pages.
 
-## Included
-- `index.html` — page structure and all screens
-- `styles.css` — responsive styling and model previews
-- `app.js` — category/model/photo selection, photo previews, contact summary and WhatsApp handoff
-- `assets/logo.png` — Vowlee logo
+## Files
+- `index.html` — main business website, occasion selection, enquiry form, FAQ and feedback.
+- `styles.css` — responsive charcoal, champagne-gold, ivory and muted-wine design.
+- `app.js` — navigation, demo previews, photo validation/previews, WhatsApp enquiry and feedback actions.
+- `logo.webp` — supplied Vowlee logo.
+- `web1.html`, `web2.html`, `web3.html` — supplied sample celebration websites.
 
-## Run locally
-1. Extract the ZIP.
-2. Open the folder in VS Code.
-3. Run a local server, for example:
-   `python -m http.server 8000`
-4. Open `http://localhost:8000`.
+## Publish on GitHub Pages
+1. Extract this ZIP.
+2. Open your Vowlee GitHub repository.
+3. Upload all files from this folder into the repository root (not the ZIP itself).
+4. Commit the changes.
+5. In **Settings → Pages**, select your deployment branch and `/ (root)`.
+6. Open the GitHub Pages URL after deployment completes.
 
-You can also open `index.html` directly in a browser, but a local server is recommended.
+## Existing contact numbers
+- Primary WhatsApp: +91 70922 10880
+- Alternate WhatsApp: +91 86107 04653
 
-## Before publishing
-1. WhatsApp request buttons are configured for both contacts: +91 70922 10880 and +91 86107 0406530. Click each button and press Send in WhatsApp to notify both.
-2. The current version is a front-end prototype. Uploaded photos are previewed in the visitor's browser; they are not uploaded to a server or stored for your business.
-3. To receive enquiries and uploaded images online, connect a backend/storage service (for example Supabase or Firebase) and configure secure upload rules.
-4. Replace the placeholder email address in the footer if needed.
+These numbers were retained from the existing Vowlee project. Change them in `app.js` and `index.html` if they are not the final business contacts.
 
-No build tools or npm packages are required.
-
-
-## New category demo flow
-When a visitor selects an occasion, Vowlee asks whether they want to see a sample demo page.
-- "Yes, show me a demo" opens a category-specific sample preview.
-- "Continue with this occasion" moves to the six design models.
-- "No, continue without preview" closes the prompt; the visitor can use the normal Continue button.
-The demo uses illustrative sample artwork blocks, not real customer photographs.
+## Important technical limits
+- This is a static GitHub Pages website. The enquiry form prepares a WhatsApp message; it does not silently send messages or save customer data to a business database.
+- Selected photos are previewed locally. On browsers that support sharing files, the native share sheet can include them. Otherwise the customer must attach the photos manually in WhatsApp.
+- The website does not permanently upload/store photos. For customer accounts, admin dashboard, online photo storage, order tracking, automated email/SMS, or payment processing, connect a backend such as Supabase or Firebase and configure its credentials.
+- No fixed prices, business address, turnaround promise, or customer testimonials have been invented. Add verified business details before publishing if you want them displayed.
+- Demo pages are supplied sample content and still contain illustrative wedding copy/photos. Replace those with approved content for other occasion types before presenting them as finished templates.

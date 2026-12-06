@@ -1,40 +1,208 @@
-const state={category:"",model:"Eternal",photoCount:5,files:[],contact:{}};
-const screens=[...document.querySelectorAll(".screen")];
-const toast=document.getElementById("toast");
-function showToast(msg){toast.textContent=msg;toast.classList.add("show");setTimeout(()=>toast.classList.remove("show"),2400)}
-function go(n){screens.forEach((s,i)=>s.classList.toggle("active",i===n));window.scrollTo({top:0,behavior:"smooth"});document.getElementById("nav").classList.remove("open");document.getElementById("menuBtn").setAttribute("aria-expanded","false");if(n===4)updateSummary()}
-document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>go(Number(b.dataset.next))));
-document.querySelectorAll("[data-back]").forEach(b=>b.addEventListener("click",()=>go(Number(b.dataset.back))));
-document.querySelectorAll("[data-go]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();go(Number(a.dataset.go))}));
-document.getElementById("brandHome").addEventListener("click",e=>{e.preventDefault();go(0)});
-document.getElementById("menuBtn").addEventListener("click",()=>{const nav=document.getElementById("nav");nav.classList.toggle("open");document.getElementById("menuBtn").setAttribute("aria-expanded",nav.classList.contains("open"))});
-const categoryModal=document.getElementById("categoryModal");
-const demoModal=document.getElementById("demoModal");
-function openCategoryPrompt(){categoryModal.classList.add("open");categoryModal.setAttribute("aria-hidden","false")}
-function closeCategoryPrompt(){categoryModal.classList.remove("open");categoryModal.setAttribute("aria-hidden","true")}
-function openDemo(){closeCategoryPrompt();const c=state.category;const titleMap={Birthday:"A day made just for you",Wedding:"Two hearts. One beautiful forever.",Proposal:"The beginning of our always",Memories:"Little moments, forever treasured",Anniversary:"Another year. A thousand memories.","Other celebration":"A day worth celebrating"};const subtitleMap={Birthday:"A celebration filled with love, laughter and wishes.",Wedding:"A timeless celebration of your love story.",Proposal:"One special question. A memory for a lifetime.",Memories:"Every photograph holds a story worth keeping.",Anniversary:"Celebrating the beautiful journey you share.","Other celebration":"Your special day, told in your own way."};const storyMap={Birthday:"From the first smile to the birthday wishes, gather the people, photos and little details that make this day unforgettable.",Wedding:"Bring your favourite photographs, your story and the details of your special day together in one elegant celebration page.",Proposal:"Capture the surprise, the question and the answer. Create a page to revisit the moment your next chapter began.",Memories:"A collection of favourite photographs, meaningful notes and moments you never want to forget.",Anniversary:"Celebrate the years behind you and the memories still waiting to be made. Make this anniversary personal.", "Other celebration":"Make room for your photographs, heartfelt words and all the little details that make your occasion yours."};document.getElementById("demoTitle").textContent=titleMap[c]||titleMap["Other celebration"];document.getElementById("demoSubtitle").textContent=subtitleMap[c]||subtitleMap["Other celebration"];document.getElementById("demoStory").textContent=storyMap[c]||storyMap["Other celebration"];demoModal.classList.add("open");demoModal.setAttribute("aria-hidden","false")}
-function closeDemo(){demoModal.classList.remove("open");demoModal.setAttribute("aria-hidden","true")}
-document.querySelectorAll(".category-card").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".category-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");state.category=card.dataset.category;document.getElementById("toModels").disabled=false;document.getElementById("categoryNote").textContent="Selected: "+state.category;document.getElementById("categoryModalText").textContent=`Would you like to preview a sample ${state.category.toLowerCase()} website before choosing your design?`;openCategoryPrompt()}));
-document.getElementById("previewDemoBtn").addEventListener("click",openDemo);
-document.getElementById("skipDemoBtn").addEventListener("click",closeCategoryPrompt);
-document.getElementById("closeCategoryModal").addEventListener("click",closeCategoryPrompt);
-document.getElementById("closeDemoBtn").addEventListener("click",closeDemo);
-document.getElementById("confirmDemoBtn").addEventListener("click",()=>{closeDemo();go(2)});
-categoryModal.addEventListener("click",e=>{if(e.target===categoryModal)closeCategoryPrompt()});
-demoModal.addEventListener("click",e=>{if(e.target===demoModal)closeDemo()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeCategoryPrompt();closeDemo()}});
-document.getElementById("toModels").addEventListener("click",()=>go(2));
-document.querySelectorAll(".model-card").forEach(card=>card.addEventListener("click",()=>{document.querySelectorAll(".model-card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");state.model=card.dataset.model}));
-function setCount(n){state.photoCount=n;document.querySelectorAll(".photo-option").forEach(c=>c.classList.toggle("selected",Number(c.dataset.count)===n));document.getElementById("customCount").value=""}
-document.querySelectorAll(".photo-option[data-count]").forEach(card=>card.addEventListener("click",()=>setCount(Number(card.dataset.count))));
-document.getElementById("customCount").addEventListener("change",e=>{if(e.target.value){state.photoCount=Number(e.target.value);document.querySelectorAll(".photo-option").forEach(c=>c.classList.remove("selected"));e.target.closest(".photo-option").classList.add("selected")}});
-document.getElementById("photoInput").addEventListener("change",e=>{const files=[...e.target.files];if(files.length>state.photoCount){showToast(`Please select up to ${state.photoCount} photos.`);e.target.value="";return}const tooLarge=files.find(f=>f.size>8*1024*1024);if(tooLarge){showToast("Each photo must be 8 MB or smaller.");e.target.value="";return}state.files=files;const grid=document.getElementById("photoPreviews");grid.innerHTML="";files.forEach(f=>{const img=document.createElement("img");img.alt=f.name;img.src=URL.createObjectURL(f);grid.appendChild(img)});document.getElementById("uploadStatus").textContent=files.length?`${files.length} photo(s) selected.`:"No photos selected yet."});
-function updateSummary(){document.getElementById("sumCategory").textContent=state.category||"Not selected";document.getElementById("sumModel").textContent=state.model;document.getElementById("sumCount").textContent=state.photoCount+" photos";document.getElementById("sumUploads").textContent=state.files.length+" photos"}
-document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();const data=Object.fromEntries(new FormData(e.target).entries());if(!state.category){showToast("Please choose an occasion first.");go(1);return}if(state.files.length>state.photoCount){showToast("Photo count exceeds your selection.");return}state.contact=data;const summary=`Occasion: ${state.category}<br>Design: ${state.model}<br>Photo set: ${state.photoCount}<br>Photos uploaded: ${state.files.length}<br>Name: ${escapeHtml(data.name)}<br>Email: ${escapeHtml(data.email)}<br>Phone: ${escapeHtml(data.phone)}`;document.getElementById("finalSummary").innerHTML=summary;go(5)});
-function escapeHtml(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function buildWhatsAppMessage(){const c=state.contact;return `Hello Vowlee! I would like to create a celebration page.%0AOccasion: ${encodeURIComponent(state.category)}%0ADesign: ${encodeURIComponent(state.model)}%0APhoto count: ${state.photoCount}%0AUploaded photos: ${state.files.length}%0AName: ${encodeURIComponent(c.name||"")}%0AEmail: ${encodeURIComponent(c.email||"")}%0APhone: ${encodeURIComponent(c.phone||"")}%0AInstagram: ${encodeURIComponent(c.instagram||"")}%0ANote: ${encodeURIComponent(c.message||"")}%0A%0APlease share the next steps.`}
-function openWhatsApp(number){window.open(`https://wa.me/${number}?text=${buildWhatsAppMessage()}`,"_blank","noopener")}
-document.getElementById("whatsappBtn").addEventListener("click",()=>openWhatsApp("917092210880"));
-document.getElementById("whatsappBtn2").addEventListener("click",()=>openWhatsApp("91861070406530"));
-document.getElementById("startAgain").addEventListener("click",()=>{state.category="";state.model="Eternal";state.photoCount=5;state.files=[];state.contact={};document.getElementById("contactForm").reset();document.getElementById("photoInput").value="";document.getElementById("photoPreviews").innerHTML="";document.getElementById("uploadStatus").textContent="No photos selected yet.";document.querySelectorAll(".category-card").forEach(c=>c.classList.remove("selected"));document.querySelectorAll(".model-card").forEach(c=>c.classList.toggle("selected",c.dataset.model==="Eternal"));setCount(5);document.getElementById("toModels").disabled=true;go(0)});
-document.getElementById("year").textContent=new Date().getFullYear();
+(() => {
+  'use strict';
+  const CONTACTS = { primary: '917092210880', alternate: '918610704653' };
+  const $ = (id) => document.getElementById(id);
+  const form = $('orderForm');
+  const occasionSelect = $('occasionSelect');
+  const photoInput = $('photoInput');
+  const previewGrid = $('photoPreviews');
+  const MAX_FILES = 12;
+  const MAX_SIZE = 8 * 1024 * 1024;
+  let selectedFiles = [];
+  let objectUrls = [];
+  let toastTimer;
+
+  function toast(message) {
+    const el = $('toast');
+    if (!el) return;
+    el.textContent = message;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 3400);
+  }
+  function setOccasion(value) {
+    if (!value) return;
+    occasionSelect.value = value;
+    document.querySelectorAll('.occasion-card').forEach(card => {
+      const active = card.dataset.occasion === value;
+      card.classList.toggle('selected', active);
+      card.setAttribute('aria-pressed', String(active));
+    });
+    $('selectedPill').textContent = `Occasion: ${value}`;
+  }
+  document.querySelectorAll('.occasion-card').forEach(card => {
+    card.setAttribute('aria-pressed', 'false');
+    card.addEventListener('click', () => {
+      setOccasion(card.dataset.occasion);
+      $('order').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => form.elements.customerName.focus({ preventScroll: true }), 450);
+    });
+  });
+  occasionSelect.addEventListener('change', () => setOccasion(occasionSelect.value));
+
+  const nav = $('mainNav');
+  $('menuToggle').addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    $('menuToggle').setAttribute('aria-expanded', String(open));
+    $('menuToggle').textContent = open ? '×' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    $('menuToggle').setAttribute('aria-expanded', 'false');
+    $('menuToggle').textContent = '☰';
+  }));
+
+  function revokeUrls() {
+    objectUrls.forEach(url => URL.revokeObjectURL(url));
+    objectUrls = [];
+  }
+  function renderPhotos() {
+    revokeUrls();
+    previewGrid.replaceChildren();
+    selectedFiles.forEach((file, index) => {
+      const tile = document.createElement('div');
+      tile.className = 'photo-thumb';
+      const img = document.createElement('img');
+      img.alt = file.name;
+      const url = URL.createObjectURL(file);
+      objectUrls.push(url);
+      img.src = url;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', `Remove ${file.name}`);
+      remove.addEventListener('click', () => {
+        selectedFiles.splice(index, 1);
+        renderPhotos();
+      });
+      tile.append(img, remove);
+      previewGrid.append(tile);
+    });
+    $('photoStatus').textContent = selectedFiles.length
+      ? `${selectedFiles.length} photo(s) selected. Photos are previewed in this browser; attach them in WhatsApp if file sharing is unavailable.`
+      : 'No photos selected. You can also send photos in WhatsApp after opening your chat.';
+    $('clearPhotos').hidden = selectedFiles.length === 0;
+  }
+  photoInput.addEventListener('change', () => {
+    const files = Array.from(photoInput.files || []);
+    if (files.length > MAX_FILES) {
+      toast(`Please choose up to ${MAX_FILES} photos.`);
+      photoInput.value = '';
+      return;
+    }
+    const invalid = files.find(f => !['image/jpeg', 'image/png', 'image/webp'].includes(f.type));
+    if (invalid) {
+      toast('Please choose JPG, PNG or WEBP images only.');
+      photoInput.value = '';
+      return;
+    }
+    const tooLarge = files.find(f => f.size > MAX_SIZE);
+    if (tooLarge) {
+      toast(`${tooLarge.name} is larger than 8 MB. Please choose a smaller image.`);
+      photoInput.value = '';
+      return;
+    }
+    selectedFiles = files;
+    renderPhotos();
+  });
+  $('clearPhotos').addEventListener('click', () => {
+    selectedFiles = [];
+    photoInput.value = '';
+    renderPhotos();
+  });
+
+  const demoModal = $('demoModal');
+  function openDemo(file, title) {
+    $('demoTitle').textContent = title || 'SAMPLE WEBSITE';
+    $('demoFrame').src = file;
+    $('demoNewTab').href = file;
+    demoModal.classList.add('open');
+    demoModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    $('closeDemo').focus();
+  }
+  function closeDemo() {
+    demoModal.classList.remove('open');
+    demoModal.setAttribute('aria-hidden', 'true');
+    $('demoFrame').src = 'about:blank';
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-demo]').forEach(button => {
+    button.addEventListener('click', () => openDemo(button.dataset.demo, button.dataset.title));
+  });
+  $('closeDemo').addEventListener('click', closeDemo);
+  demoModal.addEventListener('click', e => { if (e.target === demoModal) closeDemo(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && demoModal.classList.contains('open')) closeDemo(); });
+
+  function getFormValues() {
+    return Object.fromEntries(new FormData(form).entries());
+  }
+  function buildOrderMessage(values, contactLabel) {
+    return [
+      'Hello Vowlee! I would like to enquire about a personalised celebration website.',
+      '',
+      `Enquiry for: ${contactLabel}`,
+      `Name: ${values.customerName}`,
+      `WhatsApp number: ${values.phone}`,
+      `Occasion: ${values.occasion}`,
+      `Event date: ${values.eventDate || 'Not specified'}`,
+      `Names to feature: ${values.names || 'Not specified'}`,
+      `Preferred language: ${values.language}`,
+      `Design preference: ${values.style}`,
+      `Photos selected on website: ${selectedFiles.length}`,
+      `Message: ${values.message || 'No additional message'}`,
+      '',
+      'Please share the available options, quotation and next steps.'
+    ].join('\n');
+  }
+  function openWhatsApp(number, message) {
+    const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+    const opened = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!opened) window.location.href = url;
+  }
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const values = getFormValues();
+    if (!values.occasion) {
+      toast('Please select an occasion.');
+      occasionSelect.focus();
+      return;
+    }
+    const message = buildOrderMessage(values, 'Vowlee');
+    // Share selected files through the native share sheet when the browser supports it.
+    if (selectedFiles.length && navigator.share && navigator.canShare) {
+      try {
+        const shareData = { title: 'Vowlee enquiry', text: message, files: selectedFiles };
+        if (navigator.canShare({ files: selectedFiles })) {
+          await navigator.share(shareData);
+          toast('Share sheet opened. Choose WhatsApp, review the recipient and press Send.');
+          return;
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
+    openWhatsApp(CONTACTS.primary, message);
+    if (selectedFiles.length) {
+      toast('WhatsApp opened with your enquiry. Attach the selected photos in the chat before sending.');
+    } else {
+      toast('WhatsApp opened. Review your enquiry and press Send.');
+    }
+  });
+
+  $('feedbackForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const message = $('feedbackText').value.trim();
+    if (!message) {
+      $('feedbackText').focus();
+      return;
+    }
+    openWhatsApp(CONTACTS.primary, `Hello Vowlee, I would like to share feedback about your website:\n\n${message}`);
+    toast('Feedback message prepared in WhatsApp. Please review and send it.');
+  });
+
+  // Keep the year current and release preview object URLs when leaving the page.
+  $('year').textContent = new Date().getFullYear();
+  window.addEventListener('pagehide', revokeUrls);
+})();

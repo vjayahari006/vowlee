@@ -4,179 +4,197 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171312">
-  <meta name="description" content="Vowlee creates elegant, personalised celebration websites for weddings, birthdays, proposals, anniversaries and memories.">
-  <meta property="og:title" content="Vowlee — The Art of Special Moments">
-  <meta property="og:description" content="Turn your special moments into a beautiful website worth keeping.">
+  <meta name="description" content="VOWLEE creates personalised celebration websites for weddings, birthdays, proposals, anniversaries and memories. Your moments. Your story.">
   <meta property="og:type" content="website">
-  <title>Vowlee — The Art of Special Moments</title>
+  <meta property="og:title" content="VOWLEE — The Art of Special Moments">
+  <meta property="og:description" content="A beautiful little corner of the internet, made just for the moments you never want to forget.">
+  <meta property="og:image" content="https://vjayahari006.github.io/vowlee/hero-wedding.webp">
+  <title>VOWLEE — The Art of Special Moments</title>
   <link rel="icon" href="logo.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="site-header">
-  <a class="brand" href="#home" aria-label="Vowlee home">
-    <img src="logo.webp" alt="Vowlee logo">
-    <span><b>VOWLEE</b><small>THE ART OF SPECIAL MOMENTS</small></span>
-  </a>
-  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation">☰</button>
-  <nav id="mainNav" class="main-nav">
-    <a href="#home">Home</a><a href="#occasions">Occasions</a><a href="#experience">Our work</a><a href="#process">How it works</a><a href="#order">Enquire</a>
-  </nav>
-  <a class="header-cta" href="#order">Start your story <span>↗</span></a>
-</header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="home">
+    <a class="brand" href="#home" aria-label="VOWLEE home">
+      <img src="logo.webp" alt="VOWLEE official logo">
+      <span class="brand-copy"><strong>VOWLEE</strong><small>THE ART OF SPECIAL MOMENTS</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#occasions">Occasions</a>
+      <a href="#our-work">Our Work</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#enquire">Enquire</a>
+      <a class="nav-cta" href="#enquire">Start Your Story <span>↗</span></a>
+    </nav>
+  </header>
 
-<main>
-  <section class="hero" id="home">
-    <div class="hero-image" role="img" aria-label="Elegant wedding celebration with warm candlelight"></div>
-    <div class="hero-shade"></div>
-    <div class="hero-content">
-      <p class="eyebrow"><span></span> MADE FOR MOMENTS THAT MATTER <span></span></p>
-      <h1>Your moments.<br><em>Your story.</em></h1>
-      <p class="hero-copy">A beautiful little corner of the internet, made just for the moments you never want to forget.</p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="#occasions">Create your celebration <span>↗</span></a>
-        <a class="btn btn-outline" href="#experience">Explore our work</a>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-inner container">
+        <p class="eyebrow hero-eyebrow"><span></span> PERSONAL CELEBRATION WEBSITES</p>
+        <h1 id="hero-title">Your moments.<br><em>Your story.</em></h1>
+        <p class="hero-description">A beautiful little corner of the internet, made just for the moments you never want to forget.</p>
+        <div class="hero-actions">
+          <a class="button button-gold" href="#occasions">Create Your Celebration <span>↗</span></a>
+          <a class="button button-outline" href="#our-work">Explore Our Work</a>
+        </div>
+        <div class="hero-note"><span class="note-line"></span> Thoughtfully made for life's meaningful moments</div>
       </div>
-      <div class="hero-note"><span class="note-line"></span> PERSONALised CELEBRATION WEBSITES <span class="note-line"></span></div>
-    </div>
-    <a class="scroll-cue" href="#occasions"><span>SCROLL TO DISCOVER</span><b>↓</b></a>
-  </section>
+      <a class="scroll-cue" href="#occasions" aria-label="Scroll to occasions"><span></span> SCROLL TO DISCOVER</a>
+      <div class="hero-index">01 <i>/</i> 06</div>
+    </section>
 
-  <section class="intro section-pad">
-    <p class="eyebrow dark">A LITTLE MORE PERSONAL</p>
-    <h2>Some days deserve<br><em>more than a post.</em></h2>
-    <p>From the first invitation to the memories that follow, Vowlee brings your photos, words and special details together in one thoughtfully designed celebration page.</p>
-    <div class="intro-signature">Made with care, for your once-in-a-lifetime moments.</div>
-  </section>
+    <section class="intro-band" aria-label="Vowlee introduction">
+      <p>NOT JUST A WEBSITE. <span>A MEMORY YOU CAN RETURN TO.</span></p>
+      <div class="intro-ornament">✦</div>
+      <p>DESIGNED WITH FEELING. MADE TO BE SHARED.</p>
+    </section>
 
-  <section class="occasion-section section-pad" id="occasions">
-    <div class="section-head">
-      <p class="eyebrow">CHOOSE YOUR MOMENT</p>
-      <h2>What are we <em>celebrating?</em></h2>
-      <p>Choose an occasion to begin. We’ll help shape the page around your story.</p>
-    </div>
-    <div class="occasion-grid">
-      <button class="occasion-card" data-occasion="Wedding" type="button"><span class="occasion-number">01</span><span class="occasion-symbol">♢</span><b>Weddings</b><small>A beautiful beginning, remembered forever.</small><i>Choose this occasion ↗</i></button>
-      <button class="occasion-card" data-occasion="Birthday" type="button"><span class="occasion-number">02</span><span class="occasion-symbol">✧</span><b>Birthdays</b><small>Make their day feel truly one of a kind.</small><i>Choose this occasion ↗</i></button>
-      <button class="occasion-card" data-occasion="Proposal" type="button"><span class="occasion-number">03</span><span class="occasion-symbol">♡</span><b>Proposals</b><small>One question. A memory for a lifetime.</small><i>Choose this occasion ↗</i></button>
-      <button class="occasion-card" data-occasion="Anniversary" type="button"><span class="occasion-number">04</span><span class="occasion-symbol">∞</span><b>Anniversaries</b><small>Celebrate every chapter of your togetherness.</small><i>Choose this occasion ↗</i></button>
-      <button class="occasion-card" data-occasion="Memories" type="button"><span class="occasion-number">05</span><span class="occasion-symbol">▧</span><b>Memories</b><small>Your favourite moments, gathered in one place.</small><i>Choose this occasion ↗</i></button>
-      <button class="occasion-card" data-occasion="Other celebration" type="button"><span class="occasion-number">06</span><span class="occasion-symbol">✦</span><b>Something else</b><small>Have another special moment in mind?</small><i>Choose this occasion ↗</i></button>
-    </div>
-  </section>
-
-  <section class="work-section section-pad" id="experience">
-    <div class="section-head">
-      <p class="eyebrow">A GLIMPSE OF THE POSSIBILITIES</p>
-      <h2>Stories, styled <em>beautifully.</em></h2>
-      <p>Explore the sample pages. Your finished website will be personalised with the details and photos you provide.</p>
-    </div>
-    <div class="showcase-grid">
-      <article class="showcase-card showcase-one">
-        <div class="showcase-photo photo-wedding"></div>
-        <div class="showcase-caption"><span>01 / TAMIL CELEBRATION</span><h3>A traditional beginning</h3><button class="text-link" data-demo="web1.html" data-title="Tamil Wedding Sample" type="button">View sample <b>↗</b></button></div>
-      </article>
-      <article class="showcase-card showcase-two">
-        <div class="showcase-photo photo-ever"></div>
-        <div class="showcase-caption"><span>02 / THE EVER AFTER</span><h3>An elegant love story</h3><button class="text-link" data-demo="web2.html" data-title="The Ever After Sample" type="button">View sample <b>↗</b></button></div>
-      </article>
-      <article class="showcase-card showcase-three">
-        <div class="showcase-photo photo-surprise"></div>
-        <div class="showcase-caption"><span>03 / A LITTLE SURPRISE</span><h3>A moment to reveal</h3><button class="text-link" data-demo="web3.html" data-title="Wedding Surprise Sample" type="button">View sample <b>↗</b></button></div>
-      </article>
-    </div>
-    <p class="sample-note">Sample content is for preview only. Names, dates, venue details and photographs will be replaced with your approved content.</p>
-  </section>
-
-  <section class="promise-band">
-    <div><span>✧</span><p>Thoughtfully designed</p></div><div><span>♡</span><p>Personal to your story</p></div><div><span>⌁</span><p>Made for sharing</p></div><div><span>✦</span><p>Beautiful on mobile</p></div>
-  </section>
-
-  <section class="process-section section-pad" id="process">
-    <div class="section-head">
-      <p class="eyebrow dark">SIMPLE FROM START TO SHARE</p>
-      <h2>Your story, in <em>four steps.</em></h2>
-      <p>No complicated setup. Tell us what you’re celebrating and we’ll take it from there.</p>
-    </div>
-    <div class="process-grid">
-      <article><span>01</span><h3>Choose your occasion</h3><p>Wedding, birthday, proposal, anniversary or another meaningful day.</p></article>
-      <article><span>02</span><h3>Share your details</h3><p>Tell us the names, date, style and the feeling you want the page to capture.</p></article>
-      <article><span>03</span><h3>Send your photos</h3><p>Add your favourite pictures and any words you would like us to include.</p></article>
-      <article><span>04</span><h3>Review and publish</h3><p>We’ll discuss the quote and next steps before work begins.</p></article>
-    </div>
-  </section>
-
-  <section class="order-section section-pad" id="order">
-    <div class="order-intro">
-      <p class="eyebrow">LET’S MAKE IT PERSONAL</p>
-      <h2>Tell us about<br><em>your special day.</em></h2>
-      <p>Share a few details below. Your enquiry will open in WhatsApp so you can review it before sending.</p>
-      <div class="order-contact"><span>Prefer to talk?</span><a href="https://wa.me/917092210880" target="_blank" rel="noopener">Chat with Vowlee ↗</a></div>
-      <div class="contact-small">WhatsApp: +91 70922 10880<br>Alternate: +91 86107 04653</div>
-    </div>
-    <form class="order-form" id="orderForm">
-      <div class="form-heading"><span>YOUR ENQUIRY</span><small>* Required fields</small></div>
-      <div class="selected-pill" id="selectedPill">Occasion: Not selected</div>
-      <div class="form-grid">
-        <label>Your name *<input name="customerName" autocomplete="name" maxlength="80" required placeholder="Your full name"></label>
-        <label>WhatsApp number *<input name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="+91 98765 43210"></label>
-        <label>Occasion *<select name="occasion" id="occasionSelect" required><option value="">Choose an occasion</option><option>Wedding</option><option>Birthday</option><option>Proposal</option><option>Anniversary</option><option>Memories</option><option>Other celebration</option></select></label>
-        <label>Event date<input name="eventDate" type="date"></label>
-        <label class="wide">Names to feature<input name="names" maxlength="120" placeholder="e.g. Arun & Priya"></label>
-        <label>Preferred language<select name="language"><option>English</option><option>Tamil</option><option>Both Tamil and English</option></select></label>
-        <label>Design preference<select name="style"><option>Recommend a style for me</option><option>Traditional and grand</option><option>Elegant and minimal</option><option>Romantic and cinematic</option><option>Modern photo gallery</option></select></label>
-        <label class="wide">Your message<textarea name="message" rows="3" maxlength="700" placeholder="Tell us about the theme, venue, colours or anything special..."></textarea></label>
+    <section class="section occasions-section" id="occasions">
+      <div class="container">
+        <div class="section-heading centered">
+          <p class="eyebrow">A MOMENT WORTH KEEPING</p>
+          <h2>Every occasion has <em>a story.</em></h2>
+          <p>Choose the moment you want to celebrate. We'll help you turn it into something personal.</p>
+        </div>
+        <div class="occasion-grid" id="occasionGrid">
+          <button class="occasion-card" type="button" data-occasion="Wedding" aria-pressed="false"><span class="occasion-number">01</span><span class="occasion-icon">♢</span><strong>Weddings</strong><small>A beautiful beginning, told your way.</small><span class="card-arrow">↗</span></button>
+          <button class="occasion-card" type="button" data-occasion="Birthday" aria-pressed="false"><span class="occasion-number">02</span><span class="occasion-icon">✧</span><strong>Birthdays</strong><small>Make their day feel unforgettable.</small><span class="card-arrow">↗</span></button>
+          <button class="occasion-card" type="button" data-occasion="Proposal" aria-pressed="false"><span class="occasion-number">03</span><span class="occasion-icon">♡</span><strong>Proposals</strong><small>One question. A lifetime of meaning.</small><span class="card-arrow">↗</span></button>
+          <button class="occasion-card" type="button" data-occasion="Anniversary" aria-pressed="false"><span class="occasion-number">04</span><span class="occasion-icon">∞</span><strong>Anniversaries</strong><small>Celebrate every chapter together.</small><span class="card-arrow">↗</span></button>
+          <button class="occasion-card" type="button" data-occasion="Memories" aria-pressed="false"><span class="occasion-number">05</span><span class="occasion-icon">▧</span><strong>Memories &amp; Love Stories</strong><small>Little moments, beautifully remembered.</small><span class="card-arrow">↗</span></button>
+          <button class="occasion-card" type="button" data-occasion="Other Celebration" aria-pressed="false"><span class="occasion-number">06</span><span class="occasion-icon">✦</span><strong>Other Celebrations</strong><small>Your special day, your own story.</small><span class="card-arrow">↗</span></button>
+        </div>
+        <p class="occasion-hint" id="occasionHint" aria-live="polite">Select an occasion to begin. Your choice will be added to the enquiry form.</p>
       </div>
-      <div class="upload-area">
-        <div><b>Add your photos</b><small>Choose up to 12 JPG, PNG or WEBP images. Max 8 MB each.</small></div>
-        <label class="upload-control" for="photoInput">＋ Choose photos</label>
-        <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
-        <p id="photoStatus" class="photo-status">No photos selected. You can also send photos in WhatsApp after opening your chat.</p>
-        <div class="photo-previews" id="photoPreviews"></div>
-        <button type="button" id="clearPhotos" class="clear-photos" hidden>Remove all photos</button>
+    </section>
+
+    <section class="work-section section" id="our-work">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow">A GLIMPSE OF WHAT'S POSSIBLE</p><h2>Stories we've <em>imagined.</em></h2></div>
+          <p>Explore our sample experiences. These are demonstrations only — names, photos, dates and every detail will be personalised for your celebration.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card work-wedding">
+            <div class="work-photo"><img src="hero-wedding.webp" alt="A couple at a warmly lit traditional Indian wedding" loading="lazy"><span class="work-tag">SAMPLE 01 · TAMIL WEDDING</span></div>
+            <div class="work-info"><div><p class="work-category">TRADITIONAL · PERSONAL</p><h3>திருமணத் திருவிழா</h3><p>A warm, traditional Tamil wedding experience.</p></div><button class="text-link preview-demo" type="button" data-demo="web1.html" data-title="Tamil Wedding">View Sample Website <span>↗</span></button></div>
+          </article>
+          <article class="work-card work-everafter">
+            <div class="work-photo"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=85" alt="Elegant wedding ceremony setting with flowers and warm lights" loading="lazy"><span class="work-tag">SAMPLE 02 · THE EVER AFTER</span></div>
+            <div class="work-info"><div><p class="work-category">EDITORIAL · ROMANTIC</p><h3>The Ever After</h3><p>An elegant story of two people and one promise.</p></div><button class="text-link preview-demo" type="button" data-demo="web2.html" data-title="The Ever After">View Sample Website <span>↗</span></button></div>
+          </article>
+          <article class="work-card work-surprise">
+            <div class="work-photo"><img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=1200&q=85" alt="Romantic wedding celebration with soft golden lighting" loading="lazy"><span class="work-tag">SAMPLE 03 · WEDDING SURPRISE</span></div>
+            <div class="work-info"><div><p class="work-category">SURPRISE · HEARTFELT</p><h3>Wedding Surprise</h3><p>A little reveal, made into a lasting memory.</p></div><button class="text-link preview-demo" type="button" data-demo="web3.html" data-title="Wedding Surprise">View Sample Website <span>↗</span></button></div>
+          </article>
+        </div>
       </div>
-      <div class="form-bottom"><p>Your details and photos stay in this browser until you choose to share them. Nothing is sent automatically.</p><button class="btn btn-gold submit-btn" type="submit">Prepare my enquiry <span>↗</span></button></div>
-    </form>
-  </section>
+    </section>
 
-  <section class="faq-section section-pad">
-    <div class="section-head">
-      <p class="eyebrow dark">A FEW HELPFUL DETAILS</p><h2>Good to <em>know.</em></h2>
-    </div>
-    <div class="faq-list">
-      <details><summary>How much does a Vowlee website cost?</summary><p>Pricing is confirmed after we understand your occasion, content and customisation needs. Send an enquiry for a quote. No unconfirmed prices are displayed here.</p></details>
-      <details><summary>Can I use my own photos and Tamil content?</summary><p>Yes. You can request Tamil, English or a combination of both, and provide the photos and wording you would like included.</p></details>
-      <details><summary>Can I preview a sample before ordering?</summary><p>Yes. Open any of the sample pages in the Our Work section. They are examples; your final page will use your own approved details.</p></details>
-      <details><summary>Are my photos uploaded to this website?</summary><p>No. This GitHub Pages version previews selected photos in your browser. It does not upload or permanently store them on a Vowlee server. You can share them through your device's share menu where supported, or attach them in WhatsApp yourself.</p></details>
-    </div>
-  </section>
+    <section class="how-section section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading centered"><p class="eyebrow">A SIMPLE, PERSONAL PROCESS</p><h2>From your idea to <em>your story.</em></h2><p>Four simple steps. A celebration page that feels entirely yours.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span>01</span><div class="step-symbol">♢</div><h3>Choose Your Occasion</h3><p>Tell us what you're celebrating and the feeling you want to create.</p></article>
+          <article class="step-card"><span>02</span><div class="step-symbol">✎</div><h3>Share Your Details</h3><p>Share names, dates, language and the design style you love.</p></article>
+          <article class="step-card"><span>03</span><div class="step-symbol">▧</div><h3>Send Your Photos</h3><p>Choose your favourite moments and share them with your enquiry.</p></article>
+          <article class="step-card"><span>04</span><div class="step-symbol">♡</div><h3>Review and Publish</h3><p>We'll discuss your requirements, prepare the page and confirm the next steps.</p></article>
+        </div>
+      </div>
+    </section>
 
-  <section class="feedback-section section-pad" id="feedback">
-    <div class="feedback-inner">
-      <p class="eyebrow">HELP US MAKE EVERY DETAIL BETTER</p><h2>Your feedback <em>matters.</em></h2>
-      <p>Have a suggestion about this website or the enquiry experience? Send it directly to the Vowlee team.</p>
-      <form id="feedbackForm" class="feedback-form"><label class="sr-only" for="feedbackText">Your feedback</label><textarea id="feedbackText" required maxlength="700" rows="3" placeholder="Share your feedback or suggestion..."></textarea><button class="btn btn-gold" type="submit">Send feedback ↗</button></form>
-    </div>
-  </section>
-</main>
-<footer class="site-footer">
-  <a class="footer-brand" href="#home">VOWLEE</a><p>THE ART OF SPECIAL MOMENTS</p>
-  <div class="footer-links"><a href="#occasions">Occasions</a><a href="#experience">Our work</a><a href="#order">Enquire</a><a href="#feedback">Feedback</a></div>
-  <div class="footer-contact"><a href="https://wa.me/917092210880" target="_blank" rel="noopener">WhatsApp +91 70922 10880</a><span>·</span><a href="https://wa.me/918610704653" target="_blank" rel="noopener">+91 86107 04653</a></div>
-  <small>© <span id="year"></span> Vowlee. All rights reserved.</small>
-</footer>
+    <section class="brand-section section">
+      <div class="container brand-layout">
+        <div class="brand-copy"><p class="eyebrow">THE VOWLEE DIFFERENCE</p><h2>Made with care.<br><em>Meant to be kept.</em></h2><p>Every celebration is different. We bring your photographs, words and little details together in a thoughtfully designed online experience.</p></div>
+        <div class="brand-highlights">
+          <article><span>01</span><div><h3>Thoughtfully Designed</h3><p>Careful layouts, considered details and a visual style that suits your occasion.</p></div></article>
+          <article><span>02</span><div><h3>Personal to Your Story</h3><p>Your names, your photos and your words take centre stage.</p></div></article>
+          <article><span>03</span><div><h3>Made for Sharing</h3><p>A shareable experience for friends and family to enjoy.</p></div></article>
+          <article><span>04</span><div><h3>Beautiful on Mobile</h3><p>Designed to feel at home on phones, tablets and desktop screens.</p></div></article>
+        </div>
+      </div>
+    </section>
 
-<div class="demo-modal" id="demoModal" aria-hidden="true">
-  <div class="demo-dialog" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
-    <div class="demo-bar"><div><b>VOWLEE</b><small id="demoTitle">SAMPLE WEBSITE</small></div><button type="button" id="closeDemo" aria-label="Close sample">×</button></div>
-    <iframe id="demoFrame" title="Vowlee sample website" src="about:blank"></iframe>
-    <div class="demo-bottom"><span>Sample preview · Your own details will replace this content.</span><a id="demoNewTab" href="web1.html" target="_blank" rel="noopener">Open in new tab ↗</a></div>
+    <section class="enquiry-section section" id="enquire">
+      <div class="container enquiry-layout">
+        <div class="enquiry-intro"><p class="eyebrow">LET'S MAKE IT PERSONAL</p><h2>Tell us about <em>your moment.</em></h2><p>Share a few details and your selected photos. We'll use your enquiry to understand the experience you'd like to create.</p>
+          <div class="contact-note"><span class="contact-note-icon">✦</span><div><strong>Prefer WhatsApp?</strong><p>You can review your details and open a chat with either VOWLEE contact before sending.</p></div></div>
+          <div class="contact-numbers"><a href="https://wa.me/917092210880" target="_blank" rel="noopener">+91 70922 10880 ↗</a><a href="https://wa.me/918610704653" target="_blank" rel="noopener">+91 86107 04653 ↗</a></div>
+        </div>
+        <form class="enquiry-form" id="enquiryForm" novalidate>
+          <div class="form-topline"><span>YOUR ENQUIRY</span><span><i></i> PRIVATE DETAILS</span></div>
+          <div class="form-grid">
+            <label>Customer Name <span>*</span><input name="customerName" id="customerName" type="text" autocomplete="name" placeholder="Your full name" required maxlength="80"></label>
+            <label>WhatsApp Number <span>*</span><input name="whatsappNumber" id="whatsappNumber" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required maxlength="16"></label>
+            <label>Occasion <span>*</span><select name="occasion" id="occasionSelect" required><option value="">Select an occasion</option><option>Wedding</option><option>Birthday</option><option>Proposal</option><option>Anniversary</option><option>Memories</option><option>Other Celebration</option></select></label>
+            <label>Event Date <span>*</span><input name="eventDate" id="eventDate" type="date" required></label>
+            <label class="full-field">Names to Display <span>*</span><input name="displayNames" id="displayNames" type="text" placeholder="e.g. Arun & Nila" required maxlength="120"></label>
+            <label>Preferred Language <span>*</span><select name="language" id="language" required><option value="">Choose language</option><option>English</option><option>Tamil</option><option>Tamil + English</option></select></label>
+            <label>Design Preference <span>*</span><select name="designPreference" id="designPreference" required><option value="">Choose a style</option><option>Traditional and Grand</option><option>Elegant and Minimal</option><option>Romantic and Cinematic</option><option>Modern Photo Gallery</option></select></label>
+            <label class="full-field">Additional Message <small>Optional</small><textarea name="message" id="message" rows="4" maxlength="1000" placeholder="Tell us about your idea, colours, music or any special details..."></textarea></label>
+          </div>
+          <div class="photo-upload-block">
+            <div class="upload-heading"><div><p class="eyebrow">YOUR FAVOURITE MOMENTS</p><h3>Add Your Photos</h3><p>JPG, JPEG, PNG or WEBP · Up to 8 MB each · Maximum 12 photos</p></div><span class="photo-count" id="photoCount">0 / 12</span></div>
+            <label class="upload-drop" for="photoInput" id="uploadDrop"><span class="upload-icon">＋</span><strong>Choose photos from your device</strong><small>Tap to browse or use your phone's photo library</small><input id="photoInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple></label>
+            <div class="photo-toolbar"><span id="photoStatus" aria-live="polite">No photos selected. Photos are previewed on this device only.</span><button type="button" class="quiet-button" id="removeAllPhotos" disabled>Remove all</button></div>
+            <div class="photo-preview-grid" id="photoPreviewGrid"></div>
+            <p class="privacy-note">Your selected photos are not uploaded to VOWLEE's server in this static website. You can share them using your device's share menu or attach them manually in WhatsApp.</p>
+          </div>
+          <div class="form-submit-row"><p>Fields marked <span>*</span> are required.</p><button class="button button-gold" type="submit">Review Your Enquiry <span>↗</span></button></div>
+          <p class="form-error" id="formError" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="faq-section section" id="faq">
+      <div class="container faq-layout">
+        <div class="section-heading"><p class="eyebrow">GOOD TO KNOW</p><h2>A few things<br><em>you may wonder.</em></h2><p>Clear answers before you begin your VOWLEE story.</p></div>
+        <div class="faq-list">
+          <details><summary>How much does a VOWLEE website cost?<span>＋</span></summary><p>Pricing depends on the occasion, design and custom features you need. Share your requirements through the enquiry form and VOWLEE can confirm a quote. No prices are assumed on this website.</p></details>
+          <details><summary>Can I use my own photos?<span>＋</span></summary><p>Yes. You can select up to 12 JPG, JPEG, PNG or WEBP images, up to 8 MB each. In this static version, photos are previewed in your browser and shared by you through your device's share menu or WhatsApp attachment.</p></details>
+          <details><summary>Can I request Tamil content?<span>＋</span></summary><p>Yes. Choose Tamil or Tamil + English in the enquiry form and mention any wording preferences in your message.</p></details>
+          <details><summary>Can I preview a sample?<span>＋</span></summary><p>Yes. Visit Our Work and open any of the three sample websites. They are examples; your names, photos, dates and content will be customised separately.</p></details>
+          <details><summary>Are my photos stored online?<span>＋</span></summary><p>Not in this GitHub Pages version. Photos remain in your browser until you share them. Permanent online storage requires a secure backend such as Supabase or Firebase, with private storage rules and your consent.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="feedback-section section" id="feedback">
+      <div class="container feedback-inner"><p class="eyebrow">A NOTE FROM YOU</p><h2>Your Feedback <em>Matters.</em></h2><p>Have a thought, suggestion or question? We'd love to hear what you think.</p>
+        <form id="feedbackForm" class="feedback-form"><label class="visually-hidden" for="feedbackText">Your feedback</label><textarea id="feedbackText" rows="3" maxlength="1000" placeholder="Write your feedback here..." required></textarea><div class="feedback-actions"><span id="feedbackError" role="alert"></span><button class="button button-gold" type="submit">Share Feedback on WhatsApp <span>↗</span></button></div></form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="footer-brand" href="#home"><img src="logo.webp" alt="VOWLEE logo"><span><strong>VOWLEE</strong><small>THE ART OF SPECIAL MOMENTS</small></span></a>
+      <div class="footer-links"><a href="#home">Home</a><a href="#occasions">Occasions</a><a href="#our-work">Our Work</a><a href="#how-it-works">How It Works</a><a href="#enquire">Enquire</a><a href="#feedback">Feedback</a></div>
+      <div class="footer-contact"><span>LET'S CONNECT</span><a href="https://wa.me/917092210880" target="_blank" rel="noopener">+91 70922 10880</a><a href="https://wa.me/918610704653" target="_blank" rel="noopener">+91 86107 04653</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="currentYear"></span> VOWLEE. All rights reserved.</span><span>Made for the moments that matter.</span><a href="#home">Back to top ↑</a></div>
+  </footer>
+
+  <div class="modal" id="demoModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="modal-backdrop" data-close="demoModal"></div>
+    <div class="demo-dialog"><div class="demo-dialog-head"><div><p class="eyebrow">VOWLEE SAMPLE EXPERIENCE</p><h2 id="demoModalTitle">Sample Website</h2></div><button class="icon-button" type="button" data-close="demoModal" aria-label="Close preview">×</button></div><div class="demo-toolbar"><span id="demoFileLabel">web1.html</span><a id="demoNewTab" href="web1.html" target="_blank" rel="noopener">Open in new tab ↗</a></div><iframe id="demoFrame" title="VOWLEE sample website preview" src="about:blank" loading="lazy"></iframe><div class="demo-dialog-foot"><p>Sample only. Your names, photographs, dates and content will be personalised.</p><button class="button button-gold" type="button" data-close="demoModal">Back to VOWLEE <span>←</span></button></div></div>
   </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+
+  <div class="modal" id="reviewModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal-backdrop" data-close="reviewModal"></div>
+    <div class="review-dialog"><div class="review-head"><p class="eyebrow">PLEASE CHECK BEFORE SENDING</p><button class="icon-button" type="button" data-close="reviewModal" aria-label="Close order review">×</button><h2 id="reviewTitle">Your enquiry <em>summary.</em></h2><p>Review your details. Nothing is sent until you choose a WhatsApp option and press Send in WhatsApp.</p></div><div class="review-summary" id="reviewSummary"></div><div class="review-photo-note" id="reviewPhotoNote"></div><div class="review-actions"><button class="button button-gold" type="button" id="sendPrimaryWhatsApp">WhatsApp · 70922 10880 ↗</button><button class="button button-outline-dark" type="button" id="sendAlternateWhatsApp">WhatsApp · 86107 04653 ↗</button><button class="button button-share" type="button" id="sharePhotosButton">Share photos + enquiry ↗</button><button class="quiet-button" type="button" data-close="reviewModal">Edit details</button></div><p class="review-honesty">WhatsApp does not allow a website to silently send messages or attach files through a normal chat link. Use the share option where supported, then select WhatsApp and the recipient yourself.</p></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
 </body>
 </html>

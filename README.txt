@@ -1,59 +1,64 @@
 VOWLEE — THE ART OF SPECIAL MOMENTS
 ===================================
 
-CONTENTS
-- index.html       Home
-- services.html    Celebration services
-- process.html     How the service works
-- demos.html       Three supplied wedding demos
-- order.html       Customer enquiry and photo preview form
-- pricing.html     Package structure (quote-based placeholders)
-- contact.html     Contact details
-- styles.css       Shared responsive styling
-- app.js           Navigation, form handling and business configuration
-- web1.html        Your original Tamil wedding surprise demo
-- web2.html        Your original Tamil wedding invitation demo
-- web3.html        Your original English wedding demo
-- logo.svg         Replace this with your final brand logo if desired
+PAGES
+- index.html       Premium home
+- services.html    Birthday, wedding, anniversary, proposal and memories
+- process.html     Customer journey
+- demos.html       Four demo experiences
+- web1.html        Original Tamil wedding surprise (provided by customer)
+- web2.html        Original Tamil wedding invitation (provided by customer)
+- web3.html        Original English wedding demo (provided by customer)
+- web4.html        New bilingual birthday surprise with live countdown
+- order.html       Customer enquiry, image preview and supported native file sharing
+- pricing.html     Quote-based packages
+- contact.html     Both VOWLEE WhatsApp contacts
+- styles.css       Shared responsive design
+- app.js           Navigation, WhatsApp and contact configuration
+- logo.svg         Replace with the final brand logo
 
-RUN LOCALLY
-Open index.html in a browser, or run:
+WHATSAPP CONTACTS
+Configured numbers (India):
+- 8610704653
+- 7092210880
+
+To change them, edit VOWLEE_CONFIG.whatsappNumbers in app.js.
+The form lets the customer choose which number receives the enquiry.
+
+IMAGE SHARING — IMPORTANT
+WhatsApp click-to-chat links cannot attach local files automatically.
+On supported Android/iOS browsers, this version uses the native Web Share API
+to share selected image files plus enquiry text. The customer must choose
+WhatsApp and confirm sending. This is browser/OS dependent and must be tested
+on actual devices. If file sharing is unsupported (commonly desktop browsers),
+the site opens WhatsApp with the text and asks the customer to attach the photos
+manually. No secret API key is embedded.
+
+AUTOMATIC ONLINE IMAGE COLLECTION
+For uploads to arrive and be stored automatically without the customer manually
+sharing them, a backend or cloud storage service is required. A static GitHub
+Pages site cannot securely store customer files by itself. This ZIP does not
+pretend to provide automatic storage. Connect a storage provider/backend later.
+
+BIRTHDAY DEMO
+web4.html is a bilingual Tamil/English birthday experience with sample images
+and a live countdown to 15 January 2027. Edit the sample name/date/messages
+inside web4.html for another demo.
+
+LOCAL TEST
+Run from this folder:
   python -m http.server 8000
-Then visit http://localhost:8000
+Open http://localhost:8000
 
 GITHUB PAGES
-Upload all files in this ZIP to the root of your GitHub repository.
-Enable GitHub Pages from Settings > Pages and select the main branch/root.
+Upload every file at the repository root, then enable GitHub Pages from
+Settings > Pages > Deploy from branch > main > /(root).
 
-IMPORTANT CONFIGURATION
-Open app.js and replace:
-  whatsappNumber: "919000000000"
-with your WhatsApp business number in international format, digits only.
-Replace:
-  email: "hello@vowlee.com"
-with your actual business email.
-
-Open pricing.html and update the package wording and prices before publishing.
-Update the contact details and any business policies before accepting paid orders.
-
-PHOTO UPLOAD LIMITATION
-This is a static, API-key-free website starter.
-The order form previews selected photos locally in the customer's browser. It does
-NOT upload, store, or send image files to a server. The WhatsApp enquiry opens
-with text; the customer must attach the original photos manually in WhatsApp.
-For automatic photo receiving/storage, connect a backend or storage provider
-(e.g. Supabase Storage, Firebase Storage, or your own server). Do not put secret
-keys in public frontend JavaScript.
-
-DEMO FILES
-The supplied demos are included as web1.html, web2.html and web3.html.
-They are kept as standalone original pages and opened from the Live Demo Gallery.
-
-EXTERNAL ASSETS
-Google Fonts and Unsplash images are loaded from the internet. For offline use,
-download and locally host licensed images and font files.
-
-TESTING
-Basic static checks were run when packaging. Please test your actual WhatsApp
-number, email, demo links, mobile navigation and GitHub Pages deployment before
-using this for real customer orders.
+BEFORE PUBLIC LAUNCH
+- Replace hello@vowlee.com in app.js with your real email.
+- Replace the placeholder logo.svg with your final logo.
+- Set real package prices and business policies in pricing.html.
+- Test WhatsApp share with selected images on Android and iPhone.
+- Test all page navigation and demo links on desktop and mobile.
+- Use only photographs you own, have licensed, or have permission to use.
+- External Unsplash images and Google Fonts require internet access.
